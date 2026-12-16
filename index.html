@@ -848,11 +848,66 @@
       font-weight: 700;
     }
 
+    .chat-menu {
+      overflow: hidden;
+      border: 1px solid #e1e8ef;
+      border-radius: 9px;
+      background: var(--white);
+      color: #3e5065;
+      font-size: 0.64rem;
+    }
+
+    .chat-menu span {
+      display: block;
+      padding: 8px 10px;
+    }
+
+    .chat-menu span + span {
+      border-top: 1px solid #edf0f3;
+    }
+
     .chat-footer {
       padding: 9px 13px;
       border-top: 1px solid #e9edf1;
       color: #7a8798;
       font-size: 0.58rem;
+    }
+
+    .payment-demo {
+      margin-top: 28px;
+    }
+
+    .payment-demo > summary {
+      width: fit-content;
+      padding: 12px 17px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: var(--white);
+      cursor: pointer;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .payment-demo > summary::marker {
+      color: #58d4c6;
+    }
+
+    .payment-demo[open] > summary {
+      margin-bottom: 20px;
+    }
+
+    .payment-demo .chat-window {
+      max-width: 560px;
+    }
+
+    .payment-demo .chat-body {
+      min-height: 0;
+    }
+
+    .demo-data-note {
+      margin-top: 10px;
+      color: #78879a;
+      font-size: 0.76rem;
     }
 
     .timeline {
@@ -1594,29 +1649,33 @@
         </div>
 
         <div class="hero-preview">
-          <div class="dashboard" aria-label="Vista conceptual de la conversación del bot de WhatsApp">
+          <div class="dashboard" aria-label="Mockup ilustrativo basado en mensajes predeterminados del bot">
             <div class="dashboard-bar">
               <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span>WhatsApp / asistente de servicios</span>
+              <span>WhatsApp / menú de atención</span>
               <span aria-hidden="true">•••</span>
             </div>
             <div class="chat-window hero-chat">
               <div class="chat-header">
-                <span class="chat-avatar" aria-hidden="true">AH</span>
-                <span>Asistente de servicios<small>Menú de atención</small></span>
+                <span class="chat-avatar" aria-hidden="true">GS</span>
+                <span>Gestión de Servicios<small>Bot de atención</small></span>
                 <span class="chat-state" aria-label="Disponible"></span>
               </div>
               <div class="chat-body">
-                <div class="chat-bubble">Hola. ¿Qué necesitas hacer?</div>
-                <div class="chat-choices" aria-label="Opciones del menú">
-                  <span>Consultar cuenta</span><span>Reportar pago</span><span>Solicitar soporte</span>
+                <div class="chat-bubble">👋 ¡Hola, Cliente Demo!<br /><br />Te damos la bienvenida a Gestión de Servicios. Estoy aquí para ayudarte con tus suscripciones, pagos y solicitudes de soporte.</div>
+                <div class="chat-bubble">¿En qué podemos ayudarte hoy? Selecciona una opción:</div>
+                <div class="chat-choices" aria-label="Botón del menú interactivo">
+                  <span>Ver opciones</span>
                 </div>
-                <div class="chat-bubble outgoing">Quiero reportar un pago</div>
-                <div class="chat-bubble">Recibido. El reporte quedará pendiente de revisión.</div>
+                <div class="chat-menu" aria-label="Opciones del menú">
+                  <span>Estado de cuenta</span>
+                  <span>Reportar pago</span>
+                  <span>Soporte técnico</span>
+                </div>
               </div>
-              <div class="chat-footer">Ejemplo conceptual · los pagos requieren aprobación del equipo</div>
+              <div class="chat-footer">Nombre ficticio · texto predeterminado del bot</div>
             </div>
-            <div class="illustration-caption">Vista ilustrativa del menú del producto</div>
+            <div class="illustration-caption">Mockup ilustrativo · no es una captura real de WhatsApp</div>
           </div>
         </div>
       </section>
@@ -1655,6 +1714,32 @@
           </article>
         </div>
         <p class="showcase-note">Recordatorios con consentimiento. Los pagos se aplican tras aprobación.</p>
+        <details class="payment-demo">
+          <summary>Ver ejemplo del reporte de pago</summary>
+          <div class="chat-window">
+            <div class="chat-header">
+              <span class="chat-avatar" aria-hidden="true">GS</span>
+              <span>Gestión de Servicios<small>Flujo de reporte · ejemplo</small></span>
+              <span class="chat-state" aria-hidden="true"></span>
+            </div>
+            <div class="chat-body">
+              <div class="chat-bubble outgoing">PAGO</div>
+              <div class="chat-bubble">🧾 <strong>Registro de pago</strong><br /><br />Registrarás un pago para <strong>Plan Demo</strong>.<br />Saldo pendiente: <strong>25,00 USD</strong>.<br /><br />Envía el monto que pagaste. Escribe <strong>CANCELAR</strong> si deseas salir.</div>
+              <div class="chat-bubble outgoing">25,00</div>
+              <div class="chat-bubble">📅 ¿Qué día realizaste el pago?<br /><br />Envía la fecha en formato <strong>DD/MM/AAAA</strong> (por ejemplo, 07/12/2026).</div>
+              <div class="chat-bubble outgoing">12/12/2026</div>
+              <div class="chat-bubble">💳 ¿Cómo realizaste el pago?<br /><br />1. Transferencia<br />2. Pago móvil<br />3. Efectivo<br />4. Otro<br /><br />Responde con el número de la opción.</div>
+              <div class="chat-bubble outgoing">1</div>
+              <div class="chat-bubble">🧾 Envía el número de referencia de la operación. Si no tienes una referencia, escribe OMITIR.</div>
+              <div class="chat-bubble outgoing">OMITIR</div>
+              <div class="chat-bubble">📷 Si tienes el comprobante, envía una foto en formato JPG, PNG o WEBP.<br /><br />Si no deseas adjuntarlo, escribe OMITIR.</div>
+              <div class="chat-bubble outgoing">Comprobante de ejemplo adjunto</div>
+              <div class="chat-bubble">✅ <strong>Reporte recibido</strong><br /><br />Registramos tu reporte de pago por <strong>25,00 USD</strong>. Quedó pendiente de validación por el administrador.<br /><br />Por ahora, el monto aún no se ha aplicado a tu saldo. Puedes consultar el estado actualizado en cualquier momento.</div>
+            </div>
+            <div class="chat-footer">Mensajes basados en las plantillas predeterminadas · datos ficticios</div>
+          </div>
+          <p class="demo-data-note">Ilustración basada en el flujo real del código; no es una captura real ni se usaron datos de clientes.</p>
+        </details>
       </div>
     </section>
 
