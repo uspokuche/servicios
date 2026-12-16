@@ -801,7 +801,7 @@
       height: 7px;
       margin-left: auto;
       border-radius: 50%;
-      background: #63d6a5;
+      background: #9aa8b8;
     }
 
     .chat-body {
@@ -832,40 +832,6 @@
       background: #e8f7f4;
     }
 
-    .chat-choices {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .chat-choices span {
-      padding: 5px 8px;
-      border: 1px solid #b9ded8;
-      border-radius: 999px;
-      background: var(--white);
-      color: #087c78;
-      font-size: 0.57rem;
-      font-weight: 700;
-    }
-
-    .chat-menu {
-      overflow: hidden;
-      border: 1px solid #e1e8ef;
-      border-radius: 9px;
-      background: var(--white);
-      color: #3e5065;
-      font-size: 0.64rem;
-    }
-
-    .chat-menu span {
-      display: block;
-      padding: 8px 10px;
-    }
-
-    .chat-menu span + span {
-      border-top: 1px solid #edf0f3;
-    }
-
     .chat-footer {
       padding: 9px 13px;
       border-top: 1px solid #e9edf1;
@@ -873,41 +839,96 @@
       font-size: 0.58rem;
     }
 
-    .payment-demo {
-      margin-top: 28px;
+    .chat-body {
+      max-height: 330px;
+      align-content: start;
+      overflow-y: auto;
+      scroll-behavior: smooth;
     }
 
-    .payment-demo > summary {
-      width: fit-content;
-      padding: 12px 17px;
+    .chat-bubble {
+      white-space: pre-line;
+    }
+
+    .chat-controls {
+      padding: 10px 12px;
+      border-top: 1px solid #e9edf1;
+      background: var(--white);
+    }
+
+    .chat-quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chat-quick-actions[hidden],
+    .chat-input[hidden],
+    .chat-reset[hidden] {
+      display: none;
+    }
+
+    .chat-quick-actions button,
+    .chat-input button,
+    .chat-reset {
+      min-height: 34px;
+      padding: 6px 10px;
+      border: 1px solid #b9ded8;
       border-radius: 999px;
-      background: var(--navy);
-      color: var(--white);
+      background: var(--white);
+      color: #087c78;
       cursor: pointer;
-      font-size: 0.83rem;
+      font: inherit;
+      font-size: 0.65rem;
       font-weight: 700;
     }
 
-    .payment-demo > summary::marker {
-      color: #58d4c6;
+    .chat-quick-actions button:hover,
+    .chat-input button:hover,
+    .chat-reset:hover {
+      border-color: #087c78;
+      background: #e8f7f4;
     }
 
-    .payment-demo[open] > summary {
-      margin-bottom: 20px;
+    .chat-input {
+      display: flex;
+      gap: 8px;
     }
 
-    .payment-demo .chat-window {
-      max-width: 560px;
+    .chat-input input {
+      min-width: 0;
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #dce4eb;
+      border-radius: 999px;
+      color: var(--navy);
+      font: inherit;
+      font-size: 0.72rem;
     }
 
-    .payment-demo .chat-body {
-      min-height: 0;
+    .chat-input input:focus-visible,
+    .chat-input button:focus-visible,
+    .chat-quick-actions button:focus-visible,
+    .chat-reset:focus-visible {
+      outline: 2px solid #35d0bd;
+      outline-offset: 2px;
     }
 
-    .demo-data-note {
-      margin-top: 10px;
-      color: #78879a;
-      font-size: 0.76rem;
+    .chat-reset {
+      margin-top: 8px;
+      border-color: #dce4eb;
+      color: #5d6d81;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     .timeline {
@@ -1649,33 +1670,36 @@
         </div>
 
         <div class="hero-preview">
-          <div class="dashboard" aria-label="Mockup ilustrativo basado en mensajes predeterminados del bot">
+          <div class="dashboard" aria-label="Simulación interactiva del chat del bot">
             <div class="dashboard-bar">
               <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span>WhatsApp / menú de atención</span>
+              <span>Simulación de chat · estilo WhatsApp</span>
               <span aria-hidden="true">•••</span>
             </div>
             <div class="chat-window hero-chat">
               <div class="chat-header">
                 <span class="chat-avatar" aria-hidden="true">GS</span>
-                <span>Gestión de Servicios<small>Bot de atención</small></span>
-                <span class="chat-state" aria-label="Disponible"></span>
+                <span>Gestión de Servicios<small>Simulación interactiva</small></span>
+                <span class="chat-state" aria-label="Simulación local"></span>
               </div>
-              <div class="chat-body">
+              <div class="chat-body" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
                 <div class="chat-bubble">👋 ¡Hola, Cliente Demo!<br /><br />Te damos la bienvenida a Gestión de Servicios. Estoy aquí para ayudarte con tus suscripciones, pagos y solicitudes de soporte.</div>
                 <div class="chat-bubble">¿En qué podemos ayudarte hoy? Selecciona una opción:</div>
-                <div class="chat-choices" aria-label="Botón del menú interactivo">
-                  <span>Ver opciones</span>
-                </div>
-                <div class="chat-menu" aria-label="Opciones del menú">
-                  <span>Estado de cuenta</span>
-                  <span>Reportar pago</span>
-                  <span>Soporte técnico</span>
-                </div>
               </div>
-              <div class="chat-footer">Nombre ficticio · texto predeterminado del bot</div>
+              <div class="chat-controls">
+                <div class="chat-quick-actions" id="chat-actions" role="group" aria-label="Opciones de la simulación">
+                  <button type="button" data-chat-action="open-menu">Ver opciones</button>
+                </div>
+                <form class="chat-input" id="chat-form" hidden>
+                  <label class="sr-only" for="chat-input-field">Escribe tu respuesta para la simulación</label>
+                  <input id="chat-input-field" name="chat-input" type="text" autocomplete="off" maxlength="2000" placeholder="Escribe una respuesta..." />
+                  <button type="submit">Enviar</button>
+                </form>
+                <button class="chat-reset" id="chat-reset" type="button" hidden>Reiniciar simulación</button>
+              </div>
+              <div class="chat-footer">Demo local · no conectada a WhatsApp · datos ficticios</div>
             </div>
-            <div class="illustration-caption">Mockup ilustrativo · no es una captura real de WhatsApp</div>
+            <div class="illustration-caption">Pulsa «Ver opciones» para probar el menú y el flujo de pago.</div>
           </div>
         </div>
       </section>
@@ -1714,32 +1738,6 @@
           </article>
         </div>
         <p class="showcase-note">Recordatorios con consentimiento. Los pagos se aplican tras aprobación.</p>
-        <details class="payment-demo">
-          <summary>Ver ejemplo del reporte de pago</summary>
-          <div class="chat-window">
-            <div class="chat-header">
-              <span class="chat-avatar" aria-hidden="true">GS</span>
-              <span>Gestión de Servicios<small>Flujo de reporte · ejemplo</small></span>
-              <span class="chat-state" aria-hidden="true"></span>
-            </div>
-            <div class="chat-body">
-              <div class="chat-bubble outgoing">PAGO</div>
-              <div class="chat-bubble">🧾 <strong>Registro de pago</strong><br /><br />Registrarás un pago para <strong>Plan Demo</strong>.<br />Saldo pendiente: <strong>25,00 USD</strong>.<br /><br />Envía el monto que pagaste. Escribe <strong>CANCELAR</strong> si deseas salir.</div>
-              <div class="chat-bubble outgoing">25,00</div>
-              <div class="chat-bubble">📅 ¿Qué día realizaste el pago?<br /><br />Envía la fecha en formato <strong>DD/MM/AAAA</strong> (por ejemplo, 07/12/2026).</div>
-              <div class="chat-bubble outgoing">12/12/2026</div>
-              <div class="chat-bubble">💳 ¿Cómo realizaste el pago?<br /><br />1. Transferencia<br />2. Pago móvil<br />3. Efectivo<br />4. Otro<br /><br />Responde con el número de la opción.</div>
-              <div class="chat-bubble outgoing">1</div>
-              <div class="chat-bubble">🧾 Envía el número de referencia de la operación. Si no tienes una referencia, escribe OMITIR.</div>
-              <div class="chat-bubble outgoing">OMITIR</div>
-              <div class="chat-bubble">📷 Si tienes el comprobante, envía una foto en formato JPG, PNG o WEBP.<br /><br />Si no deseas adjuntarlo, escribe OMITIR.</div>
-              <div class="chat-bubble outgoing">Comprobante de ejemplo adjunto</div>
-              <div class="chat-bubble">✅ <strong>Reporte recibido</strong><br /><br />Registramos tu reporte de pago por <strong>25,00 USD</strong>. Quedó pendiente de validación por el administrador.<br /><br />Por ahora, el monto aún no se ha aplicado a tu saldo. Puedes consultar el estado actualizado en cualquier momento.</div>
-            </div>
-            <div class="chat-footer">Mensajes basados en las plantillas predeterminadas · datos ficticios</div>
-          </div>
-          <p class="demo-data-note">Ilustración basada en el flujo real del código; no es una captura real ni se usaron datos de clientes.</p>
-        </details>
       </div>
     </section>
 
@@ -1879,6 +1877,275 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    const chatMessages = document.getElementById("chat-messages");
+    const chatActions = document.getElementById("chat-actions");
+    const chatForm = document.getElementById("chat-form");
+    const chatInput = document.getElementById("chat-input-field");
+    const chatReset = document.getElementById("chat-reset");
+    let chatStep = "menu";
+    let paymentAmount = 25;
+
+    function addChatMessage(text, sender) {
+      const message = document.createElement("div");
+      message.className = sender === "user" ? "chat-bubble outgoing" : "chat-bubble";
+      message.textContent = text;
+      chatMessages.appendChild(message);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function setChatActions(actions) {
+      chatActions.replaceChildren();
+      actions.forEach((action) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = action.label;
+        button.dataset.chatAction = action.action;
+        if (action.value) button.dataset.value = action.value;
+        chatActions.appendChild(button);
+      });
+      chatActions.hidden = actions.length === 0;
+    }
+
+    function setChatInput(visible, placeholder, maxLength) {
+      chatForm.hidden = !visible;
+      if (visible) {
+        chatInput.value = "";
+        chatInput.placeholder = placeholder;
+        chatInput.maxLength = maxLength;
+        chatInput.focus();
+      }
+    }
+
+    function menuActions() {
+      return [{ label: "Ver opciones", action: "open-menu" }];
+    }
+
+    function mainMenuActions() {
+      return [
+        { label: "Estado de cuenta", action: "account" },
+        { label: "Reportar pago", action: "payment" },
+        { label: "Soporte técnico", action: "support" },
+      ];
+    }
+
+    function showMenuPrompt() {
+      chatStep = "menu";
+      setChatInput(false);
+      addChatMessage("¿En qué podemos ayudarte hoy? Selecciona una opción:", "bot");
+      setChatActions(menuActions());
+      chatReset.hidden = false;
+    }
+
+    function showCancelActions(actions) {
+      setChatActions([
+        ...actions,
+        { label: "Cancelar", action: "cancel" },
+        { label: "Volver al menú", action: "menu" },
+      ]);
+    }
+
+    function showPaymentProofPrompt() {
+      chatStep = "proof";
+      setChatInput(false);
+      addChatMessage(
+        "📷 Si tienes el comprobante, envía una foto en formato JPG, PNG o WEBP.\n\nSi no deseas adjuntarlo, escribe OMITIR.",
+        "bot"
+      );
+      showCancelActions([
+        { label: "Simular comprobante", action: "proof" },
+        { label: "Omitir", action: "proof-skip" },
+      ]);
+    }
+
+    function finishPaymentReport() {
+      const amount = paymentAmount.toFixed(2).replace(".", ",");
+      chatStep = "complete";
+      setChatInput(false);
+      addChatMessage(
+        `✅ Reporte recibido\n\nRegistramos tu reporte de pago por ${amount} USD. Quedó pendiente de validación por el administrador.\n\nPor ahora, el monto aún no se ha aplicado a tu saldo. Puedes consultar el estado actualizado en cualquier momento.`,
+        "bot"
+      );
+      setChatActions(menuActions());
+      chatReset.hidden = false;
+    }
+
+    function startPaymentReport() {
+      chatStep = "amount";
+      paymentAmount = 25;
+      setChatInput(true, "Ejemplo: 25,00", 24);
+      addChatMessage(
+        "🧾 Registro de pago\n\nRegistrarás un pago para Plan Demo.\nSaldo pendiente: 25,00 USD.\n\nEnvía el monto que pagaste. Escribe CANCELAR si deseas salir.",
+        "bot"
+      );
+      showCancelActions([]);
+    }
+
+    function handleChatAction(action, value, label, fromInput) {
+      if (action === "menu") {
+        chatMessages.replaceChildren();
+        addChatMessage(
+          "👋 ¡Hola, Cliente Demo!\n\nTe damos la bienvenida a Gestión de Servicios. Estoy aquí para ayudarte con tus suscripciones, pagos y solicitudes de soporte.",
+          "bot"
+        );
+        showMenuPrompt();
+        chatReset.hidden = true;
+        return;
+      }
+
+      if (action === "cancel") {
+        if (!fromInput) addChatMessage("CANCELAR", "user");
+        addChatMessage(chatStep === "support" ? "Solicitud de demostración cancelada." : "Registro de pago cancelado.", "bot");
+        showMenuPrompt();
+        return;
+      }
+
+      if (action === "open-menu") {
+        setChatActions(mainMenuActions());
+        return;
+      }
+
+      if (action === "account") {
+        addChatMessage(label, "user");
+        addChatMessage(
+          "📋 Estado de cuenta de Cliente Demo\n\nPlan Demo\nSaldo pendiente: 25,00 USD\nEstado: Próxima a vencer.\n\nEste es un dato de ejemplo.",
+          "bot"
+        );
+        showMenuPrompt();
+        return;
+      }
+
+      if (action === "payment") {
+        addChatMessage(label, "user");
+        startPaymentReport();
+        return;
+      }
+
+      if (action === "support") {
+        addChatMessage(label, "user");
+        chatStep = "support";
+        setChatInput(true, "Describe brevemente el problema...", 2000);
+        addChatMessage(
+          "🛠️ Describe brevemente el problema técnico que estás teniendo y, si es posible, cuándo comenzó. Con esa información crearemos una solicitud para que el administrador pueda revisarla.\n\nEscribe CANCELAR si deseas volver al menú.",
+          "bot"
+        );
+        showCancelActions([]);
+        return;
+      }
+
+      if (action === "method") {
+        addChatMessage(`${value}. ${label}`, "user");
+        chatStep = "reference";
+        setChatInput(true, "Número de referencia u OMITIR", 120);
+        addChatMessage(
+          "🧾 Envía el número de referencia de la operación. Si no tienes una referencia, escribe OMITIR.",
+          "bot"
+        );
+        showCancelActions([{ label: "Omitir referencia", action: "reference-skip" }]);
+        return;
+      }
+
+      if (action === "reference-skip") {
+        addChatMessage("OMITIR", "user");
+        showPaymentProofPrompt();
+        return;
+      }
+
+      if (action === "proof" || action === "proof-skip") {
+        addChatMessage(action === "proof" ? "Comprobante de ejemplo adjunto" : "OMITIR", "user");
+        finishPaymentReport();
+      }
+    }
+
+    function isValidDemoDate(value) {
+      const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value);
+      if (!match) return false;
+      const [, day, month, year] = match;
+      const date = new Date(Number(year), Number(month) - 1, Number(day));
+      const today = new Date();
+      today.setHours(23, 59, 59, 999);
+      return date.getFullYear() === Number(year)
+        && date.getMonth() === Number(month) - 1
+        && date.getDate() === Number(day)
+        && date <= today;
+    }
+
+    chatActions.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-chat-action]");
+      if (!button) return;
+      handleChatAction(button.dataset.chatAction, button.dataset.value, button.textContent);
+    });
+
+    chatForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const value = chatInput.value.trim();
+      if (!value) return;
+      addChatMessage(value, "user");
+      chatInput.value = "";
+
+      const normalizedValue = value.toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      if (normalizedValue === "menu") {
+        handleChatAction("menu");
+        return;
+      }
+      if (normalizedValue === "cancelar") {
+        handleChatAction("cancel", "", "", true);
+        return;
+      }
+
+      if (chatStep === "amount") {
+        const amount = Number(value.replace(",", "."));
+        if (!Number.isFinite(amount) || amount <= 0) {
+          addChatMessage("No pude reconocer ese monto. Envía una cantidad mayor que cero, por ejemplo 25.50.", "bot");
+          return;
+        }
+        if (amount > 25) {
+          addChatMessage("El monto supera el saldo pendiente de 25,00 USD. Envía una cantidad igual o menor.", "bot");
+          return;
+        }
+        paymentAmount = amount;
+        chatStep = "date";
+        setChatInput(true, "DD/MM/AAAA", 10);
+        addChatMessage(
+          "📅 ¿Qué día realizaste el pago?\n\nEnvía la fecha en formato DD/MM/AAAA (por ejemplo, 07/12/2026).",
+          "bot"
+        );
+      } else if (chatStep === "date") {
+        if (!isValidDemoDate(value)) {
+          addChatMessage("Fecha no válida. Usa DD/MM/AAAA y asegúrate de que no sea posterior a hoy.", "bot");
+          return;
+        }
+        chatStep = "method";
+        setChatInput(false);
+        addChatMessage(
+          "💳 ¿Cómo realizaste el pago?\n\n1. Transferencia\n2. Pago móvil\n3. Efectivo\n4. Otro\n\nResponde con el número de la opción.",
+          "bot"
+        );
+        showCancelActions([
+          { label: "Transferencia", action: "method", value: "1" },
+          { label: "Pago móvil", action: "method", value: "2" },
+          { label: "Efectivo", action: "method", value: "3" },
+          { label: "Otro", action: "method", value: "4" },
+        ]);
+      } else if (chatStep === "reference") {
+        if (value.length > 120) {
+          addChatMessage("La referencia no puede superar 120 caracteres. Inténtalo otra vez o escribe OMITIR.", "bot");
+          return;
+        }
+        showPaymentProofPrompt();
+      } else if (chatStep === "support") {
+        chatStep = "complete";
+        setChatInput(false);
+        addChatMessage(
+          "✅ En esta demostración, la solicitud quedaría lista para revisión. No se envió al sistema ni se creó un ticket real.",
+          "bot"
+        );
+        setChatActions(menuActions());
+        chatReset.hidden = false;
+      }
+    });
+
+    chatReset.addEventListener("click", () => handleChatAction("menu"));
 
     const filterButtons = document.querySelectorAll("[data-filter]");
     const moduleCards = document.querySelectorAll(".module-card");
