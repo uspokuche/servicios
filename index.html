@@ -1017,48 +1017,86 @@
       background: rgba(255, 255, 255, 0.16);
     }
 
-    .demo-tabs {
-      display: flex;
-      gap: 6px;
-      padding: 12px 22px 0;
-      overflow-x: auto;
-      border-bottom: 1px solid var(--line);
-      background: var(--white);
-    }
-
-    .demo-tab {
-      min-height: 42px;
-      padding: 0 14px;
-      border: 0;
-      border-bottom: 2px solid transparent;
-      background: transparent;
-      color: #66758a;
-      cursor: pointer;
-      font-size: 0.78rem;
-      font-weight: 750;
-      white-space: nowrap;
-    }
-
-    .demo-tab[aria-selected="true"] {
-      border-bottom-color: var(--teal-deep);
-      color: var(--navy);
-    }
-
     .demo-content {
       min-height: 0;
-      padding: 20px 22px 22px;
+      padding: 18px 22px 22px;
       overflow: auto;
     }
 
-    .demo-view[hidden] {
-      display: none;
+    .demo-missions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .demo-mission-button {
+      display: flex;
+      min-width: 0;
+      min-height: 66px;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+      color: #43546a;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+    }
+
+    .demo-mission-button:hover {
+      transform: translateY(-2px);
+      border-color: #b9d8d5;
+    }
+
+    .demo-mission-button[aria-pressed="true"] {
+      border-color: #7ec9be;
+      background: #effaf8;
+      box-shadow: inset 0 0 0 1px rgba(8, 124, 120, 0.08);
+    }
+
+    .demo-mission-icon {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      place-items: center;
+      border-radius: 10px;
+      background: #e6f7f4;
+      color: var(--teal-deep);
+      font-size: 0.7rem;
+      font-weight: 850;
+    }
+
+    .demo-mission-copy {
+      min-width: 0;
+    }
+
+    .demo-mission-copy strong,
+    .demo-mission-copy small {
+      display: block;
+    }
+
+    .demo-mission-copy strong {
+      color: var(--navy);
+      font-size: 0.76rem;
+      line-height: 1.3;
+    }
+
+    .demo-mission-copy small {
+      margin-top: 3px;
+      color: #78879a;
+      font-size: 0.65rem;
+      line-height: 1.35;
     }
 
     .demo-chat-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(230px, 0.65fr);
+      grid-template-columns: minmax(0, 1.08fr) minmax(270px, 0.92fr);
       align-items: start;
-      gap: 18px;
+      gap: 15px;
     }
 
     .demo-chat .chat-window {
@@ -1104,53 +1142,181 @@
       font-size: 0.65rem;
     }
 
-    .demo-guide {
-      padding: 19px;
+    .demo-live-panel {
+      min-width: 0;
+      padding: 17px;
       border: 1px solid var(--line);
       border-radius: 15px;
       background: var(--white);
     }
 
-    .demo-guide h3,
-    .demo-admin-header h3 {
+    .demo-live-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .demo-live-indicator {
+      width: 9px;
+      height: 9px;
+      flex: 0 0 9px;
+      border-radius: 50%;
+      background: #23ad90;
+      box-shadow: 0 0 0 4px rgba(35, 173, 144, 0.12);
+    }
+
+    .demo-live-header small {
+      display: block;
+      color: #78879a;
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .demo-live-header h3 {
+      margin-top: 2px;
       color: var(--navy);
       font-size: 0.92rem;
       letter-spacing: -0.025em;
     }
 
-    .demo-guide p {
-      margin-top: 7px;
-      color: var(--muted);
-      font-size: 0.76rem;
+    .demo-live-status {
+      margin-left: auto;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: #f0f3f6;
+      color: #69798d;
+      font-size: 0.61rem;
+      font-weight: 750;
+      white-space: nowrap;
     }
 
-    .demo-guide ol {
+    .demo-panel-summary {
       display: grid;
-      gap: 12px;
-      margin: 18px 0;
-      padding: 0;
-      list-style: none;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
-    .demo-guide li {
-      display: grid;
-      grid-template-columns: 27px 1fr;
-      align-items: start;
-      gap: 9px;
-      color: #56667b;
-      font-size: 0.74rem;
+    .demo-panel-summary div {
+      min-width: 0;
+      padding: 9px 10px;
+      border: 1px solid #e8edf1;
+      border-radius: 9px;
+      background: #fafbfd;
     }
 
-    .demo-guide li span {
+    .demo-panel-summary small,
+    .demo-panel-summary strong {
+      display: block;
+    }
+
+    .demo-panel-summary small {
+      color: #7b8795;
+      font-size: 0.58rem;
+    }
+
+    .demo-panel-summary strong {
+      margin-top: 2px;
+      overflow: hidden;
+      color: #34465d;
+      font-size: 0.69rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .demo-event-card {
+      min-height: 185px;
+      padding: 15px;
+      border: 1px solid #dfe8ec;
+      border-radius: 12px;
+      background:
+        radial-gradient(ellipse at 92% 0%, rgba(53, 208, 189, 0.1), transparent 42%),
+        #f7f9fb;
+    }
+
+    .demo-event-card.demo-updated {
+      animation: demo-event-in 280ms ease-out;
+    }
+
+    .demo-event-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .demo-event-icon {
       display: grid;
-      width: 25px;
-      height: 25px;
+      width: 32px;
+      height: 32px;
       place-items: center;
-      border-radius: 8px;
+      border-radius: 9px;
       background: #e6f7f4;
       color: var(--teal-deep);
-      font-size: 0.62rem;
+      font-size: 0.67rem;
       font-weight: 850;
+    }
+
+    .demo-event-status {
+      padding: 5px 8px;
+      border: 1px solid #e2e8ef;
+      border-radius: 999px;
+      background: var(--white);
+      color: #637489;
+      font-size: 0.6rem;
+      font-weight: 750;
+    }
+
+    .demo-event-category {
+      display: block;
+      margin-top: 14px;
+      color: var(--teal-deep);
+      font-size: 0.61rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .demo-event-card h4 {
+      margin-top: 4px;
+      color: var(--navy);
+      font-size: 0.94rem;
+      letter-spacing: -0.025em;
+    }
+
+    .demo-event-detail {
+      margin-top: 6px;
+      color: #586a7f;
+      font-size: 0.72rem;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .demo-event-meta {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #e5eaef;
+      color: #7b8795;
+      font-size: 0.64rem;
+      line-height: 1.45;
+    }
+
+    .demo-automation-note {
+      margin-top: 10px;
+      padding: 11px 12px;
+      border: 1px solid #d5ebe7;
+      border-radius: 10px;
+      background: #f0faf8;
+      color: #456b69;
+      font-size: 0.67rem;
+      line-height: 1.5;
+    }
+
+    .demo-automation-note strong {
+      color: #2e5e5a;
     }
 
     .demo-notice {
@@ -1163,178 +1329,16 @@
       line-height: 1.5;
     }
 
-    .demo-message-layout {
-      display: grid;
-      grid-template-columns: minmax(210px, 0.72fr) minmax(0, 1.28fr);
-      gap: 18px;
-    }
+    @keyframes demo-event-in {
+      from {
+        opacity: 0.65;
+        transform: translateY(4px);
+      }
 
-    .demo-scenarios,
-    .demo-preview,
-    .admin-card {
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      background: var(--white);
-    }
-
-    .demo-scenarios {
-      display: grid;
-      align-content: start;
-      gap: 7px;
-      padding: 16px;
-    }
-
-    .demo-scenarios h3 {
-      margin: 2px 3px 7px;
-      color: #718096;
-      font-size: 0.65rem;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-    }
-
-    .demo-scenarios button {
-      padding: 11px 12px;
-      border: 1px solid transparent;
-      border-radius: 9px;
-      background: transparent;
-      color: #4e5e73;
-      cursor: pointer;
-      font: inherit;
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-align: left;
-    }
-
-    .demo-scenarios button:hover,
-    .demo-scenarios button[aria-pressed="true"] {
-      border-color: #d7eae7;
-      background: #f0faf8;
-      color: var(--teal-deep);
-    }
-
-    .demo-preview {
-      min-height: 410px;
-      overflow: hidden;
-    }
-
-    .demo-preview-head {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      padding: 12px 16px;
-      background: #10233f;
-      color: var(--white);
-      font-size: 0.74rem;
-      font-weight: 750;
-    }
-
-    .demo-preview-body {
-      display: flex;
-      min-height: 350px;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: flex-end;
-      gap: 11px;
-      padding: 20px;
-      background:
-        radial-gradient(ellipse at 90% 12%, rgba(53, 208, 189, 0.08), transparent 42%),
-        #f2f6f7;
-    }
-
-    .demo-preview-body .chat-bubble {
-      max-width: min(92%, 470px);
-      font-size: 0.78rem;
-    }
-
-    .demo-pdf-card {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 13px;
-      border: 1px solid #e2e8ef;
-      border-radius: 10px;
-      background: var(--white);
-      color: #43546a;
-      font-size: 0.73rem;
-    }
-
-    .demo-pdf-icon {
-      display: grid;
-      width: 37px;
-      height: 42px;
-      place-items: center;
-      border-radius: 8px;
-      background: #fff0ee;
-      color: #b54d45;
-      font-size: 0.65rem;
-      font-weight: 850;
-    }
-
-    .demo-pdf-card small {
-      display: block;
-      margin-top: 2px;
-      color: #7b8795;
-      font-size: 0.64rem;
-    }
-
-    .demo-admin-header {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 15px;
-    }
-
-    .demo-admin-header p {
-      margin-top: 4px;
-      color: var(--muted);
-      font-size: 0.75rem;
-    }
-
-    .demo-admin-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .admin-card {
-      min-height: 140px;
-      padding: 16px;
-    }
-
-    .admin-card-icon {
-      display: grid;
-      width: 32px;
-      height: 32px;
-      place-items: center;
-      margin-bottom: 13px;
-      border-radius: 9px;
-      background: #e6f7f4;
-      color: var(--teal-deep);
-      font-size: 0.7rem;
-      font-weight: 850;
-    }
-
-    .admin-card h4 {
-      color: var(--navy);
-      font-size: 0.78rem;
-    }
-
-    .admin-card p {
-      margin-top: 5px;
-      color: var(--muted);
-      font-size: 0.7rem;
-      line-height: 1.5;
-    }
-
-    .demo-admin-note {
-      margin-top: 12px;
-      padding: 11px 13px;
-      border: 1px solid #d5ebe7;
-      border-radius: 10px;
-      background: #f0faf8;
-      color: #456b69;
-      font-size: 0.7rem;
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .timeline {
@@ -2041,22 +2045,16 @@
         padding: 18px 18px 15px;
       }
 
-      .demo-tabs {
-        padding-right: 12px;
-        padding-left: 12px;
-      }
-
       .demo-content {
         padding: 14px;
       }
 
-      .demo-chat-layout,
-      .demo-message-layout {
+      .demo-chat-layout {
         grid-template-columns: 1fr;
       }
 
-      .demo-admin-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .demo-missions {
+        gap: 7px;
       }
 
       .demo-chat .chat-body {
@@ -2079,12 +2077,8 @@
         justify-self: start;
       }
 
-      .demo-guide {
+      .demo-live-panel {
         padding: 15px;
-      }
-
-      .demo-guide ol {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -2115,23 +2109,29 @@
         padding: 10px;
       }
 
-      .demo-admin-grid,
-      .demo-guide ol {
-        grid-template-columns: 1fr;
-      }
-
-      .demo-admin-header {
-        align-items: flex-start;
+      .demo-mission-button {
+        min-height: 60px;
         flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+        padding: 7px 4px;
+        text-align: center;
       }
 
-      .demo-preview-body {
-        min-height: 300px;
-        padding: 14px;
+      .demo-mission-icon {
+        width: 25px;
+        height: 25px;
+        flex-basis: 25px;
+        border-radius: 7px;
+        font-size: 0.6rem;
       }
 
-      .admin-card {
-        min-height: 0;
+      .demo-mission-copy strong {
+        font-size: 0.61rem;
+      }
+
+      .demo-mission-copy small {
+        display: none;
       }
     }
 
@@ -2141,6 +2141,8 @@
       *::after {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
       }
     }
   </style>
@@ -2396,87 +2398,78 @@
         <div>
           <div class="eyebrow">Demo interactiva · Gestión de Servicios</div>
           <h2 id="demo-title">Atención, pagos y GPS en un solo flujo</h2>
-          <p id="demo-description">Explora la conversación de WhatsApp, sus avisos y el panel administrativo.</p>
+          <p id="demo-description">Elige un recorrido y observa cómo se refleja en la gestión administrativa.</p>
         </div>
         <button class="demo-close" id="demo-close" type="button" aria-label="Cerrar demostración">×</button>
       </header>
-      <div class="demo-tabs" role="tablist" aria-label="Secciones de la demostración">
-        <button class="demo-tab" id="tab-whatsapp" type="button" role="tab" aria-selected="true" aria-controls="demo-whatsapp" data-demo-tab="demo-whatsapp">WhatsApp cliente</button>
-        <button class="demo-tab" id="tab-messages" type="button" role="tab" aria-selected="false" aria-controls="demo-messages" data-demo-tab="demo-messages" tabindex="-1">Avisos y documentos</button>
-        <button class="demo-tab" id="tab-admin" type="button" role="tab" aria-selected="false" aria-controls="demo-admin" data-demo-tab="demo-admin" tabindex="-1">Panel administrativo</button>
-      </div>
       <div class="demo-content">
-        <section class="demo-view" id="demo-whatsapp" role="tabpanel" aria-labelledby="tab-whatsapp">
-          <div class="demo-chat-layout">
-            <div class="demo-chat">
-              <div class="chat-window">
-                <div class="chat-header">
-                  <span class="chat-avatar" aria-hidden="true">GS</span>
-                  <span>Gestión de Servicios<small>Asistente de atención · simulación</small></span>
-                  <span class="chat-state" aria-label="Simulación local"></span>
-                </div>
-                <div class="chat-body" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
-                  <div class="chat-bubble">👋 ¡Hola, Cliente Demo!<br /><br />Te damos la bienvenida a Gestión de Servicios. Estoy aquí para ayudarte con tus suscripciones, pagos y solicitudes de soporte.</div>
-                  <div class="chat-bubble">¿En qué podemos ayudarte hoy? Selecciona una opción:</div>
-                </div>
-                <div class="chat-controls">
-                  <form class="chat-input" id="chat-form">
-                    <label class="sr-only" for="chat-input-field">Escribe un mensaje para simular la conversación</label>
-                    <input id="chat-input-field" name="chat-input" type="text" autocomplete="off" maxlength="2000" placeholder="Escribe hola, saldo, pago o GPS..." />
-                    <button type="submit">Enviar</button>
-                  </form>
-                  <div class="chat-quick-actions" id="chat-actions" role="group" aria-label="Opciones de la simulación">
-                    <button type="button" data-chat-action="open-menu">Ver opciones</button>
-                  </div>
-                  <button class="chat-reset" id="chat-reset" type="button" hidden>Reiniciar conversación</button>
-                </div>
-                <div class="chat-footer">Simulación local · sin conexión a WhatsApp · datos ficticios</div>
+        <div class="demo-missions" role="group" aria-label="Elige un recorrido de demostración">
+          <button class="demo-mission-button" type="button" data-demo-scenario="payment" aria-pressed="false">
+            <span class="demo-mission-icon" aria-hidden="true">01</span>
+            <span class="demo-mission-copy"><strong>Reportar un pago</strong><small>Revisión del administrador</small></span>
+          </button>
+          <button class="demo-mission-button" type="button" data-demo-scenario="gps" aria-pressed="false">
+            <span class="demo-mission-icon" aria-hidden="true">02</span>
+            <span class="demo-mission-copy"><strong>Consultar GPS</strong><small>Ubicación y estado de muestra</small></span>
+          </button>
+          <button class="demo-mission-button" type="button" data-demo-scenario="support" aria-pressed="false">
+            <span class="demo-mission-icon" aria-hidden="true">03</span>
+            <span class="demo-mission-copy"><strong>Pedir soporte</strong><small>Solicitud para seguimiento</small></span>
+          </button>
+        </div>
+        <div class="demo-chat-layout">
+          <section class="demo-chat" aria-label="Conversación de WhatsApp simulada">
+            <div class="chat-window">
+              <div class="chat-header">
+                <span class="chat-avatar" aria-hidden="true">GS</span>
+                <span>Gestión de Servicios<small>Asistente de atención · simulación</small></span>
+                <span class="chat-state" aria-label="Simulación local"></span>
               </div>
+              <div class="chat-body" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
+                <div class="chat-bubble">👋 ¡Hola, Cliente Demo!<br /><br />Te damos la bienvenida a Gestión de Servicios. Estoy aquí para ayudarte con tus suscripciones, pagos y solicitudes de soporte.</div>
+                <div class="chat-bubble">¿En qué podemos ayudarte hoy? Selecciona una opción:</div>
+              </div>
+              <div class="chat-controls">
+                <form class="chat-input" id="chat-form">
+                  <label class="sr-only" for="chat-input-field">Escribe un mensaje para simular la conversación</label>
+                  <input id="chat-input-field" name="chat-input" type="text" autocomplete="off" maxlength="2000" placeholder="Escribe hola, saldo, pago o GPS..." />
+                  <button type="submit">Enviar</button>
+                </form>
+                <div class="chat-quick-actions" id="chat-actions" role="group" aria-label="Opciones de la simulación">
+                  <button type="button" data-chat-action="open-menu">Ver opciones</button>
+                </div>
+                <button class="chat-reset" id="chat-reset" type="button" hidden>Reiniciar conversación</button>
+              </div>
+              <div class="chat-footer">Simulación local · sin conexión a WhatsApp · datos ficticios</div>
             </div>
-            <aside class="demo-guide">
-              <h3>Prueba el recorrido</h3>
-              <p>Escribe «hola», «saldo», «pago» u «Opciones GPS» y pulsa Enviar. Los botones también sirven como atajos.</p>
-              <ol>
-                <li><span>01</span><div>Consulta de saldo y vencimientos por vehículo.</div></li>
-                <li><span>02</span><div>Reporte de pago parcial con método y referencia.</div></li>
-                <li><span>03</span><div>Ubicación, estado y herramientas GPS simuladas.</div></li>
-                <li><span>04</span><div>Solicitud de soporte lista para revisión.</div></li>
-              </ol>
-              <div class="demo-notice">Los reportes de pago quedan pendientes de aprobación; el saldo de muestra no cambia. No se envían comandos a equipos.</div>
-            </aside>
-          </div>
-        </section>
-        <section class="demo-view" id="demo-messages" role="tabpanel" aria-labelledby="tab-messages" hidden>
-          <div class="demo-message-layout">
-            <div class="demo-scenarios" role="group" aria-label="Ejemplos de mensajes salientes">
-              <h3>Selecciona un ejemplo</h3>
-              <button type="button" data-message-example="welcome" aria-pressed="true">Bienvenida de suscripción</button>
-              <button type="button" data-message-example="reminder" aria-pressed="false">Recordatorio de vencimiento</button>
-              <button type="button" data-message-example="notice" aria-pressed="false">Estado de cobro</button>
-              <button type="button" data-message-example="invoice" aria-pressed="false">Factura informativa PDF</button>
+          </section>
+          <aside class="demo-live-panel" aria-label="Panel de administración simulado">
+            <div class="demo-live-header">
+              <span class="demo-live-indicator" aria-hidden="true"></span>
+              <div>
+                <small>Panel administrativo · demo</small>
+                <h3>Actividad de la cuenta</h3>
+              </div>
+              <span class="demo-live-status" id="admin-status">En espera</span>
             </div>
-            <div class="demo-preview" aria-live="polite">
-              <div class="demo-preview-head"><span class="chat-avatar" aria-hidden="true">GS</span><span>Vista previa del mensaje</span></div>
-              <div class="demo-preview-body" id="outgoing-preview"></div>
+            <div class="demo-panel-summary">
+              <div><small>Cliente</small><strong>Cliente Demo</strong></div>
+              <div><small>Servicios GPS</small><strong>2 unidades de muestra</strong></div>
             </div>
-          </div>
-          <p class="demo-admin-note">Los avisos se muestran como ejemplos. Los mensajes proactivos requieren consentimiento; la factura PDF es informativa, no fiscal.</p>
-        </section>
-        <section class="demo-view" id="demo-admin" role="tabpanel" aria-labelledby="tab-admin" hidden>
-          <div class="demo-admin-header">
-            <div><h3>Operación y administración GPS</h3><p>Resumen conceptual de las herramientas del panel administrativo.</p></div>
-            <span class="preview-label">Datos de muestra</span>
-          </div>
-          <div class="demo-admin-grid">
-            <article class="admin-card"><span class="admin-card-icon">01</span><h4>Clientes y suscripciones</h4><p>Servicios por vehículo, placas, vencimientos, saldos y consentimiento de WhatsApp.</p></article>
-            <article class="admin-card"><span class="admin-card-icon">02</span><h4>Equipos y conectividad</h4><p>Equipos GPS vinculados a cada vehículo, modelo, IMEI, SIM y estado de Traccar.</p></article>
-            <article class="admin-card"><span class="admin-card-icon">03</span><h4>Pagos y documentos</h4><p>Reportes para validar, historial de pagos y documentos PDF internos informativos.</p></article>
-            <article class="admin-card"><span class="admin-card-icon">04</span><h4>Soporte e incidencias</h4><p>Solicitudes de clientes organizadas para revisión y seguimiento del equipo.</p></article>
-            <article class="admin-card"><span class="admin-card-icon">05</span><h4>Agenda técnica</h4><p>Instalaciones, mantenimientos y reparaciones asignadas con registro de resultados.</p></article>
-            <article class="admin-card"><span class="admin-card-icon">06</span><h4>Finanzas y actividad</h4><p>Vencimientos, cuentas por cobrar y consolidación de ingresos y egresos por moneda.</p></article>
-          </div>
-          <p class="demo-admin-note">Vista ilustrativa: no contiene información de clientes ni se conecta con el sistema o los dispositivos GPS.</p>
-        </section>
+            <article class="demo-event-card" id="admin-event-card" aria-live="polite" aria-atomic="true">
+              <div class="demo-event-top">
+                <span class="demo-event-icon" id="admin-event-icon" aria-hidden="true">···</span>
+                <span class="demo-event-status" id="admin-event-status">Sin actividad</span>
+              </div>
+              <span class="demo-event-category" id="admin-event-category">Sistema listo</span>
+              <h4 id="admin-event-title">Elige un recorrido para comenzar</h4>
+              <p class="demo-event-detail" id="admin-event-detail">Observa cómo cada mensaje se convierte en una actualización para el equipo.</p>
+              <p class="demo-event-meta" id="admin-event-meta">No se han consultado cuentas ni dispositivos.</p>
+            </article>
+            <div class="demo-automation-note"><strong>También incluye:</strong> bienvenida y recordatorios con consentimiento, avisos de cobro y PDF informativos no fiscales.</div>
+            <div class="demo-notice">Las respuestas y estados son ficticios. El pago queda pendiente hasta aprobación; no se envían mensajes ni comandos a equipos.</div>
+          </aside>
+        </div>
       </div>
     </div>
   </dialog>
@@ -2510,39 +2503,22 @@
       if (lastDemoTrigger) lastDemoTrigger.focus();
     });
 
-    const demoTabs = Array.from(document.querySelectorAll("[data-demo-tab]"));
-    function activateDemoTab(panelId, moveFocus) {
-      demoTabs.forEach((tab) => {
-        const selected = tab.dataset.demoTab === panelId;
-        tab.setAttribute("aria-selected", String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-        document.getElementById(tab.dataset.demoTab).hidden = !selected;
-        if (selected && moveFocus) tab.focus();
-      });
-    }
-
-    document.querySelector(".demo-tabs").addEventListener("click", (event) => {
-      const tab = event.target.closest("[data-demo-tab]");
-      if (tab) activateDemoTab(tab.dataset.demoTab, false);
-    });
-
-    document.querySelector(".demo-tabs").addEventListener("keydown", (event) => {
-      const currentIndex = demoTabs.indexOf(event.target);
-      if (currentIndex < 0 || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-      event.preventDefault();
-      let nextIndex = currentIndex;
-      if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % demoTabs.length;
-      if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + demoTabs.length) % demoTabs.length;
-      if (event.key === "Home") nextIndex = 0;
-      if (event.key === "End") nextIndex = demoTabs.length - 1;
-      activateDemoTab(demoTabs[nextIndex].dataset.demoTab, true);
-    });
-
     const chatMessages = document.getElementById("chat-messages");
     const chatActions = document.getElementById("chat-actions");
     const chatForm = document.getElementById("chat-form");
     const chatInput = document.getElementById("chat-input-field");
     const chatReset = document.getElementById("chat-reset");
+    const demoMissionButtons = Array.from(document.querySelectorAll("[data-demo-scenario]"));
+    const adminPanelElements = {
+      status: document.getElementById("admin-status"),
+      card: document.getElementById("admin-event-card"),
+      icon: document.getElementById("admin-event-icon"),
+      eventStatus: document.getElementById("admin-event-status"),
+      category: document.getElementById("admin-event-category"),
+      title: document.getElementById("admin-event-title"),
+      detail: document.getElementById("admin-event-detail"),
+      meta: document.getElementById("admin-event-meta"),
+    };
     let chatStep = "menu";
     const demoServices = [
       { plate: "ABC-123", name: "GPS Plan Básico", balance: 25, due: "15/01/2027" },
@@ -2554,6 +2530,25 @@
     let paymentMethod = "";
     let gpsAlertsEnabled = false;
     let gpsLiveEnabled = false;
+
+    function setActiveDemoScenario(name) {
+      demoMissionButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.demoScenario === name));
+      });
+    }
+
+    function updateAdminPanel(category, title, detail, status, icon) {
+      adminPanelElements.status.textContent = status;
+      adminPanelElements.category.textContent = category;
+      adminPanelElements.title.textContent = title;
+      adminPanelElements.detail.textContent = detail;
+      adminPanelElements.eventStatus.textContent = status;
+      adminPanelElements.icon.textContent = icon;
+      adminPanelElements.meta.textContent = "Actualización de la simulación local · no modifica el sistema real.";
+      adminPanelElements.card.classList.remove("demo-updated");
+      void adminPanelElements.card.offsetWidth;
+      adminPanelElements.card.classList.add("demo-updated");
+    }
 
     function formatMoney(amount) {
       return `${amount.toFixed(2).replace(".", ",")} USD`;
@@ -2648,6 +2643,13 @@
         `✅ Reporte recibido\n\nServicio: ${selectedPaymentService.name} · ${selectedPaymentService.plate}\nMonto: ${amount} USD\nMétodo: ${paymentMethod || "No indicado"}\n\nEl reporte quedó pendiente de validación. El saldo no cambia hasta que el administrador apruebe el pago.`,
         "bot"
       );
+      updateAdminPanel(
+        "Pagos por revisar",
+        "Reporte pendiente de aprobación",
+        `${selectedPaymentService.name} · ${selectedPaymentService.plate}\n${amount} USD · ${paymentMethod || "Método no indicado"}\nEl saldo no cambia hasta que el administrador apruebe.`,
+        "Pendiente",
+        "$"
+      );
       setChatActions([{ label: "Menú principal", action: "menu" }]);
       chatReset.hidden = false;
     }
@@ -2655,6 +2657,13 @@
     function startPaymentReport() {
       chatStep = "payment-service";
       setChatInput(false);
+      updateAdminPanel(
+        "Atención · reporte de pago",
+        "Selecciona un servicio",
+        "Cliente Demo tiene dos servicios de muestra. El reporte quedará pendiente de aprobación.",
+        "En preparación",
+        "$"
+      );
       addChatMessage(
         "🧾 Reportar un pago\n\nSelecciona el servicio al que corresponde. Puedes registrar un abono parcial; el saldo no se actualizará hasta la aprobación.",
         "bot"
@@ -2670,6 +2679,13 @@
       chatStep = "amount";
       paymentAmount = 0;
       setChatInput(true, "Ejemplo: 12,50", 24);
+      updateAdminPanel(
+        "Atención · reporte de pago",
+        "Capturando el monto",
+        `${selectedPaymentService.name} · ${selectedPaymentService.plate}\nSaldo de muestra: ${formatMoney(selectedPaymentService.balance)}`,
+        "En preparación",
+        "$"
+      );
       addChatMessage(
         `🧾 ${selectedPaymentService.name} · ${selectedPaymentService.plate}\nSaldo de ejemplo: ${formatMoney(selectedPaymentService.balance)}\n\nEnvía el monto pagado. Se permiten abonos parciales.`,
         "bot"
@@ -2680,6 +2696,13 @@
     function showGpsVehicleSelector() {
       chatStep = "gps-vehicle";
       setChatInput(false);
+      updateAdminPanel(
+        "GPS · selección de vehículo",
+        "Elige una unidad",
+        "La consulta se realizará solo con datos de demostración.",
+        "En espera",
+        "GPS"
+      );
       addChatMessage(
         "🛰️ Tienes dos vehículos de muestra con GPS vinculado. Elige cuál quieres consultar:",
         "bot"
@@ -2708,6 +2731,13 @@
     function showGpsMenu() {
       chatStep = "gps-menu";
       setChatInput(false);
+      updateAdminPanel(
+        "GPS · vehículo seleccionado",
+        selectedGpsVehicle.plate,
+        "Elige una función GPS. La respuesta será ilustrativa y no consultará ningún dispositivo.",
+        "Vehículo de demo",
+        "GPS"
+      );
       addChatMessage(
         `🛰️ Centro de control · ${selectedGpsVehicle.plate}\n\n` +
         gpsOptions.map((option, index) => `${index + 1}. ${option.label}`).join("\n") +
@@ -2739,6 +2769,13 @@
       };
 
       if (action === "alerts") {
+        updateAdminPanel(
+          "GPS · alertas",
+          "Preferencias de alertas",
+          `Estado de muestra: ${gpsAlertsEnabled ? "activadas" : "desactivadas"} para ${plate}.`,
+          "Solo local",
+          "!"
+        );
         addChatMessage(
           `🔔 Alertas GPS · ${plate}\n\nAvisos de demostración: ${gpsAlertsEnabled ? "activados" : "desactivados"}. Este cambio solo existe en esta ventana.`,
           "bot"
@@ -2757,6 +2794,20 @@
         results.live = `📡 Seguimiento en vivo · ${plate}\n\nSeguimiento de demostración ${gpsLiveEnabled ? "activado" : "detenido"}. En el servicio real la sesión dura hasta 1 hora; aquí no se consulta ni modifica ningún GPS.`;
       }
 
+      const eventDetails = {
+        location: ["GPS · ubicación", "Ubicación ilustrativa", `Vehículo ${plate}\nNo se consultaron coordenadas ni se generó un enlace real.`, "Vista de demo", "⌖"],
+        status: ["GPS · estado", "Estado del dispositivo", `Vehículo ${plate}\nConexión, velocidad y batería de ejemplo; sin datos reales.`, "Vista de demo", "GPS"],
+        "route-today": ["GPS · recorrido", "Recorrido de hoy", `Vehículo ${plate}\nResumen ilustrativo; no se consultó ni dibujó una ruta real.`, "Vista de demo", "↗"],
+        "route-yesterday": ["GPS · recorrido", "Recorrido de ayer", `Vehículo ${plate}\nResumen ilustrativo; no se consultó el historial de un vehículo.`, "Vista de demo", "↗"],
+        geofences: ["GPS · geocercas", "Zonas de ejemplo", `Vehículo ${plate}\nCasa Demo · Oficina Demo\nNo son ubicaciones reales.`, "Vista de demo", "⌂"],
+        commands: ["GPS · funciones", "Consultas informativas", `Vehículo ${plate}\nNo se incluyen comandos de apagado o encendido de motor por WhatsApp.`, "Solo consulta", "GPS"],
+        live: ["GPS · seguimiento", "Seguimiento minuto a minuto", `Vehículo ${plate}\nSeguimiento simulado ${gpsLiveEnabled ? "activado" : "detenido"}; no se consultó ningún GPS.`, "Solo local", "◷"],
+        share: ["GPS · compartir", "Ubicación temporal", `Vehículo ${plate}\nNo se creó ni se publicó un enlace.`, "No generado", "↗"],
+        shield: ["GPS · seguridad", "Escudo antirrobo", `Vehículo ${plate}\nNo se solicitaron claves ni se modificó el equipo.`, "No activado", "🔒"],
+        maintenance: ["GPS · mantenimiento", "Recordatorios preventivos", `Vehículo ${plate}\nNo hay recordatorios cargados en este vehículo de muestra.`, "Sin registros", "🔧"],
+      };
+      const event = eventDetails[action];
+      if (event) updateAdminPanel(...event);
       addChatMessage(results[action], "bot");
       showGpsReturnActions();
     }
@@ -2769,6 +2820,14 @@
         paymentMethod = "";
         gpsAlertsEnabled = false;
         gpsLiveEnabled = false;
+        setActiveDemoScenario(null);
+        updateAdminPanel(
+          "Sistema listo",
+          "Elige un recorrido para comenzar",
+          "Observa cómo cada mensaje se convierte en una actualización para el equipo.",
+          "En espera",
+          "···"
+        );
         chatMessages.replaceChildren();
         addChatMessage(
           "👋 ¡Hola, Cliente Demo!\n\nTe damos la bienvenida a Gestión de Servicios. Estoy aquí para ayudarte con tus suscripciones, pagos y solicitudes de soporte.",
@@ -2780,11 +2839,21 @@
 
       if (action === "cancel") {
         if (!fromInput) addChatMessage("CANCELAR", "user");
+        const cancellingSupport = chatStep === "support";
+        const cancellingGps = chatStep.startsWith("gps-");
         const cancelMessage = chatStep === "support"
           ? "Solicitud de demostración cancelada."
           : chatStep.startsWith("gps-")
             ? "Consulta GPS cancelada."
             : "Registro de pago cancelado.";
+        setActiveDemoScenario(null);
+        updateAdminPanel(
+          cancellingSupport ? "Atención · soporte técnico" : cancellingGps ? "GPS · consulta" : "Atención · reporte de pago",
+          cancellingSupport ? "Solicitud cancelada" : cancellingGps ? "Consulta cancelada" : "Reporte cancelado",
+          "El flujo se detuvo sin crear solicitudes ni modificar datos reales.",
+          "Cancelado",
+          "×"
+        );
         addChatMessage(cancelMessage, "bot");
         setChatActions([{ label: "Menú principal", action: "menu" }]);
         setChatInput(false);
@@ -2801,6 +2870,14 @@
 
       if (action === "account") {
         if (!fromInput) addChatMessage(label, "user");
+        setActiveDemoScenario(null);
+        updateAdminPanel(
+          "Atención · consulta de cuenta",
+          "Estado de cuenta consultado",
+          "Cliente Demo · dos servicios ficticios con sus saldos y vencimientos de muestra.",
+          "Consulta de demo",
+          "$"
+        );
         addChatMessage(
           "📋 Estado de cuenta · Cliente Demo\n\n" +
           demoServices.map((service) =>
@@ -2815,12 +2892,14 @@
 
       if (action === "payment") {
         if (!fromInput) addChatMessage(label, "user");
+        setActiveDemoScenario("payment");
         startPaymentReport();
         return;
       }
 
       if (action === "gps") {
         if (!fromInput) addChatMessage(label, "user");
+        setActiveDemoScenario("gps");
         showGpsVehicleSelector();
         return;
       }
@@ -2836,8 +2915,16 @@
 
       if (action === "support") {
         if (!fromInput) addChatMessage(label, "user");
+        setActiveDemoScenario("support");
         chatStep = "support";
         setChatInput(true, "Describe brevemente el problema...", 2000);
+        updateAdminPanel(
+          "Atención · soporte técnico",
+          "Esperando el detalle",
+          "La solicitud se mostrará aquí como pendiente de revisión; no se creará un ticket real.",
+          "En preparación",
+          "?"
+        );
         addChatMessage(
           "🛠️ Describe brevemente el problema técnico que estás teniendo y, si es posible, cuándo comenzó. Con esa información crearemos una solicitud para que el administrador pueda revisarla.\n\nEscribe CANCELAR si deseas volver al menú.",
           "bot"
@@ -2866,6 +2953,13 @@
       if (action === "gps-alert-toggle") {
         gpsAlertsEnabled = value === "on";
         if (!fromInput) addChatMessage(value === "on" ? "Activar alertas" : "Desactivar alertas", "user");
+        updateAdminPanel(
+          "GPS · alertas",
+          "Preferencias de alertas",
+          `Alertas ${gpsAlertsEnabled ? "activadas" : "desactivadas"} solo dentro de esta demostración.`,
+          "Solo local",
+          "!"
+        );
         addChatMessage(
           `Las alertas quedaron ${gpsAlertsEnabled ? "activadas" : "desactivadas"} solo para esta demostración local.`,
           "bot"
@@ -2888,6 +2982,13 @@
       if (action === "method") {
         if (!fromInput) addChatMessage(`${value}. ${label}`, "user");
         paymentMethod = label;
+        updateAdminPanel(
+          "Atención · reporte de pago",
+          "Método seleccionado",
+          `${selectedPaymentService.plate} · ${paymentMethod}\nEl pago continúa pendiente de revisión.`,
+          "En preparación",
+          "$"
+        );
         chatStep = "reference";
         setChatInput(true, "Número de referencia u OMITIR", 120);
         addChatMessage(
@@ -2900,6 +3001,13 @@
 
       if (action === "reference-skip") {
         addChatMessage("OMITIR", "user");
+        updateAdminPanel(
+          "Atención · reporte de pago",
+          "Referencia omitida",
+          `${selectedPaymentService.plate} · el cliente no indicó una referencia.`,
+          "En preparación",
+          "$"
+        );
         showPaymentProofPrompt();
         return;
       }
@@ -3055,6 +3163,13 @@
         paymentAmount = amount;
         chatStep = "date";
         setChatInput(true, "DD/MM/AAAA", 10);
+        updateAdminPanel(
+          "Atención · reporte de pago",
+          "Monto registrado en la demo",
+          `${selectedPaymentService.plate} · ${formatMoney(paymentAmount)}\nEl saldo no se actualiza con un reporte sin aprobar.`,
+          "Borrador",
+          "$"
+        );
         addChatMessage(
           "📅 ¿Qué día realizaste el pago?\n\nEnvía la fecha en formato DD/MM/AAAA. No se aceptan fechas futuras.",
           "bot"
@@ -3066,6 +3181,13 @@
         }
         chatStep = "method";
         setChatInput(false);
+        updateAdminPanel(
+          "Atención · reporte de pago",
+          "Fecha del pago capturada",
+          `${selectedPaymentService.plate} · ${value}\nEl reporte aún no está aprobado.`,
+          "En preparación",
+          "$"
+        );
         addChatMessage(
           "💳 ¿Cómo realizaste el pago?\n\n1. Transferencia\n2. Pago móvil\n3. Efectivo\n4. Otro\n\nResponde con el número de la opción.",
           "bot"
@@ -3082,14 +3204,35 @@
           return;
         }
         if (normalizedValue === "omitir") {
+          updateAdminPanel(
+            "Atención · reporte de pago",
+            "Referencia omitida",
+            `${selectedPaymentService.plate} · el cliente no indicó una referencia.`,
+            "En preparación",
+            "$"
+          );
           showPaymentProofPrompt();
         } else {
           paymentMethod = `${paymentMethod} · Ref. ${value}`;
+          updateAdminPanel(
+            "Atención · reporte de pago",
+            "Referencia capturada",
+            `${selectedPaymentService.plate} · se incluirá en el reporte de muestra.`,
+            "En preparación",
+            "$"
+          );
           showPaymentProofPrompt();
         }
       } else if (chatStep === "support") {
         chatStep = "complete";
         setChatInput(false);
+        updateAdminPanel(
+          "Atención · soporte técnico",
+          "Solicitud lista para revisión",
+          `Cliente Demo · ${value.slice(0, 120)}${value.length > 120 ? "…" : ""}`,
+          "Pendiente en la demo",
+          "?"
+        );
         addChatMessage(
           "✅ En esta demostración, la solicitud quedaría lista para revisión. No se envió al sistema ni se creó un ticket real.",
           "bot"
@@ -3101,68 +3244,24 @@
       }
     });
 
-    chatReset.addEventListener("click", () => handleChatAction("menu"));
-
-    const outgoingPreview = document.getElementById("outgoing-preview");
-    const outgoingExamples = {
-      welcome: {
-        title: "Bienvenida de suscripción",
-        message: "Hola, María 👋\n\nTu suscripción GPS Plan Básico para ABC-123 fue creada.\n\nPara consultar tu cuenta o reportar un pago, responde a este mensaje y elige una opción.",
-      },
-      reminder: {
-        title: "Recordatorio · 3 días antes",
-        message: "Hola, María. Faltan 3 días para vencer GPS Plan Básico · ABC-123.\nSaldo de ejemplo: 25,00 USD.\nFecha de vencimiento: 15/01/2027.",
-      },
-      notice: {
-        title: "Actualización de cobro",
-        message: "Hola, María 👋\n\nServicio: GPS Plan Básico · ABC-123\nMonto: 25,00 USD\nVencimiento: 15/01/2027\nEstado: Pendiente\n\nSi ya realizaste el pago, puedes responder para informarnos.",
-      },
-      invoice: {
-        title: "Factura informativa PDF",
-        message: "Adjuntamos el documento informativo de GPS Plan Básico · ABC-123.\n\nTotal: 25,00 USD\nPagado: 0,00 USD\nSaldo pendiente: 25,00 USD\n\nDocumento administrativo; no es una factura fiscal.",
-      },
-    };
-
-    function renderOutgoingExample(name) {
-      const example = outgoingExamples[name];
-      if (!example) return;
-      outgoingPreview.replaceChildren();
-      const label = document.createElement("span");
-      label.className = "demo-notice";
-      label.textContent = example.title;
-      outgoingPreview.appendChild(label);
-
-      if (name === "invoice") {
-        const pdf = document.createElement("div");
-        pdf.className = "demo-pdf-card";
-        const icon = document.createElement("span");
-        icon.className = "demo-pdf-icon";
-        icon.textContent = "PDF";
-        const details = document.createElement("span");
-        details.textContent = "Documento de cobro · Cliente Demo";
-        const small = document.createElement("small");
-        small.textContent = "Archivo ilustrativo · no se genera ni se descarga";
-        details.appendChild(small);
-        pdf.append(icon, details);
-        outgoingPreview.appendChild(pdf);
-      }
-
-      const bubble = document.createElement("div");
-      bubble.className = "chat-bubble";
-      bubble.textContent = example.message;
-      outgoingPreview.appendChild(bubble);
+    function startDemoScenario(name) {
+      const scenarios = {
+        payment: { action: "payment", message: "Quiero reportar un pago", label: "Reportar un pago" },
+        gps: { action: "gps", message: "Opciones GPS", label: "Opciones GPS" },
+        support: { action: "support", message: "Necesito soporte técnico", label: "Soporte técnico" },
+      };
+      const scenario = scenarios[name];
+      if (!scenario) return;
+      handleChatAction("menu");
+      addChatMessage(scenario.message, "user");
+      handleChatAction(scenario.action, "", scenario.label, true);
     }
 
-    document.querySelectorAll("[data-message-example]").forEach((button) => {
-      button.addEventListener("click", () => {
-        document.querySelectorAll("[data-message-example]").forEach((exampleButton) => {
-          exampleButton.setAttribute("aria-pressed", String(exampleButton === button));
-        });
-        renderOutgoingExample(button.dataset.messageExample);
-      });
+    demoMissionButtons.forEach((button) => {
+      button.addEventListener("click", () => startDemoScenario(button.dataset.demoScenario));
     });
 
-    renderOutgoingExample("welcome");
+    chatReset.addEventListener("click", () => handleChatAction("menu"));
 
     const filterButtons = document.querySelectorAll("[data-filter]");
     const moduleCards = document.querySelectorAll(".module-card");
