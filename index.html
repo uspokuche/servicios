@@ -956,7 +956,8 @@
     }
 
     .catalog {
-      padding: 88px 0;
+      padding: 68px 0;
+      border-top: 1px solid var(--line);
     }
 
     .catalog-top {
@@ -980,6 +981,34 @@
       max-width: 375px;
       color: var(--muted);
       font-size: 0.92rem;
+    }
+
+    .catalog-details > summary {
+      width: fit-content;
+      padding: 12px 17px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: var(--white);
+      cursor: pointer;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .catalog-details > summary::marker {
+      color: #58d4c6;
+    }
+
+    .catalog-details[open] > summary {
+      margin-bottom: 20px;
+    }
+
+    .catalog-details .module-card {
+      min-height: 0;
+      padding: 16px;
+    }
+
+    .catalog-details .module-card-head {
+      margin-bottom: 11px;
     }
 
     .filter-bar {
@@ -1422,10 +1451,6 @@
         font-size: 0.73rem;
       }
 
-      .nav-links a:nth-child(2) {
-        display: none;
-      }
-
       .nav-cta {
         min-height: 36px;
         padding: 0 9px;
@@ -1541,9 +1566,8 @@
         <span class="brand-name">Ángel Henríquez<small>Bot de WhatsApp</small></span>
       </a>
       <nav class="nav-links" aria-label="Navegación principal">
-        <a href="#bot">Producto</a>
-        <a href="#soluciones">Otras soluciones</a>
-        <a href="#metodo">Proceso</a>
+        <a href="#bot">Funciones</a>
+        <a href="#soluciones">Módulos</a>
       </nav>
       <a class="nav-cta" href="https://wa.me/584124653147?text=Hola%2C%20quiero%20ver%20una%20demostraci%C3%B3n%20del%20bot%20de%20WhatsApp." target="_blank" rel="noopener noreferrer">Solicitar demo <span aria-hidden="true">↗</span></a>
     </div>
@@ -1553,18 +1577,17 @@
     <div class="container">
       <section class="hero" id="inicio">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Producto principal · Bot de WhatsApp</div>
+          <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Bot de WhatsApp</div>
           <h1>Atención automática.<br /><span>Control humano cuando importa.</span></h1>
           <p>
-            Atiende consultas de cuenta, guía reportes de pago y solicitudes de soporte, y programa recordatorios.
-            Tu equipo conserva el control de las aprobaciones.
+            Consultas, pagos y soporte por WhatsApp. Tu equipo conserva la aprobación de pagos.
           </p>
           <div class="hero-actions">
             <a class="button" href="https://wa.me/584124653147?text=Hola%2C%20quiero%20ver%20una%20demostraci%C3%B3n%20del%20bot%20de%20WhatsApp." target="_blank" rel="noopener noreferrer">Solicitar demostración <span aria-hidden="true">↗</span></a>
             <a class="button button-secondary" href="#bot">Ver funciones</a>
           </div>
           <div class="hero-note">
-            <strong>Estado de cuenta · pagos · soporte</strong>
+            <strong>Suscripciones · pagos · soporte</strong>
             <span class="note-divider" aria-hidden="true"></span>
             Recordatorios con consentimiento
           </div>
@@ -1598,173 +1621,40 @@
         </div>
       </section>
 
-      <div class="signal-strip" aria-label="Funciones principales del bot">
-        <div class="signal"><strong>Consultas</strong><span>estado de cuenta y servicios</span></div>
-        <div class="signal"><strong>Pagos</strong><span>reporte guiado y aprobación humana</span></div>
-        <div class="signal"><strong>Recordatorios</strong><span>programables y con consentimiento</span></div>
-        <div class="signal"><strong>Soporte</strong><span>solicitudes organizadas para revisión</span></div>
-      </div>
     </div>
 
     <section class="section" id="bot">
       <div class="container">
         <div class="section-heading">
           <div>
-            <div class="eyebrow">Producto principal</div>
-            <h2>Un canal de WhatsApp conectado a la gestión de suscripciones y pagos.</h2>
+            <div class="eyebrow">Bot de WhatsApp</div>
+            <h2>Atención y pagos, desde WhatsApp.</h2>
           </div>
-          <p>El bot resuelve consultas frecuentes y ordena los pasos; las decisiones sensibles siguen en manos del equipo.</p>
+          <p>El bot guía al cliente; tu equipo valida los pagos.</p>
         </div>
         <div class="service-grid">
           <article class="service-card">
             <div class="service-number">01</div>
             <h3>Estado de cuenta</h3>
-            <p>El cliente consulta los servicios asociados, sus vencimientos y el estado de sus pagos desde el menú guiado.</p>
+            <p>Servicios, vencimientos y pagos en una consulta.</p>
           </article>
           <article class="service-card">
             <div class="service-number">02</div>
             <h3>Reporte de pago</h3>
-            <p>Recibe el reporte y su comprobante; el equipo lo revisa y aprueba antes de actualizar el saldo.</p>
+            <p>El cliente envía el comprobante para revisión.</p>
           </article>
           <article class="service-card">
             <div class="service-number">03</div>
-            <h3>Recordatorios configurables</h3>
-            <p>Programa mensajes por fecha de vencimiento y personaliza el horario y el contenido de cada aviso.</p>
+            <h3>Recordatorios</h3>
+            <p>Avisos configurables para fechas de vencimiento.</p>
           </article>
           <article class="service-card">
             <div class="service-number">04</div>
-            <h3>Soporte y administración</h3>
-            <p>Organiza solicitudes para revisión y ofrece un panel para gestionar clientes, servicios, suscripciones y pagos.</p>
+            <h3>Soporte y gestión</h3>
+            <p>Solicitudes y suscripciones organizadas desde un panel.</p>
           </article>
         </div>
-        <p class="showcase-note">Los mensajes proactivos requieren consentimiento. Los reportes de pago no modifican el saldo hasta que el equipo los aprueba.</p>
-      </div>
-    </section>
-
-    <section class="section" id="servicios">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <div class="eyebrow">Servicios complementarios</div>
-            <h2>Y cuando tu operación necesita más, también desarrollo a medida.</h2>
-          </div>
-          <p>El bot es el producto principal. Estas capacidades amplían la solución a los procesos específicos de cada negocio.</p>
-        </div>
-        <div class="service-grid">
-          <article class="service-card">
-            <div class="service-number">01</div>
-            <h3>Sistemas web a medida</h3>
-            <p>Paneles y aplicaciones internas para registros, permisos, inventario, seguimiento y operación diaria.</p>
-          </article>
-          <article class="service-card">
-            <div class="service-number">02</div>
-            <h3>Automatización de procesos</h3>
-            <p>Procesamiento de archivos, generación de informes y tareas programadas para reducir trabajo repetitivo.</p>
-          </article>
-          <article class="service-card">
-            <div class="service-number">03</div>
-            <h3>Integraciones y datos</h3>
-            <p>APIs y conexiones entre sistemas para que la información llegue al lugar correcto y conserve su trazabilidad.</p>
-          </article>
-          <article class="service-card">
-            <div class="service-number">04</div>
-            <h3>Despliegue y operación</h3>
-            <p>Contenedores Docker y configuración Linux para instalar, actualizar y mantener servicios con orden.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="showcase" aria-labelledby="showcase-title">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <div class="eyebrow">Soluciones en contexto</div>
-            <h2 id="showcase-title">Otras soluciones que conectan la operación y el control.</h2>
-          </div>
-          <p>Además del bot, estos proyectos muestran la experiencia construida en procesos administrativos y operativos.</p>
-        </div>
-        <p class="showcase-note">Las vistas son ilustraciones conceptuales, no capturas de datos reales.</p>
-
-        <div class="case-list">
-          <article class="case-study">
-            <div class="case-copy">
-              <span class="case-label">01 / Recepción y fiscalización</span>
-              <h3>Documentos recibidos. Revisión con contexto.</h3>
-              <p>Un flujo para registrar entregas, consultar los datos de factura y apoyar la verificación de artículos y cantidades.</p>
-              <ul class="case-points">
-                <li>Registro de proveedor, documento y productos recibidos.</li>
-                <li>Revisión de facturas y comparación entre sistemas.</li>
-                <li>Historial para volver a consultar cada recepción.</li>
-              </ul>
-            </div>
-            <div class="case-visual" aria-label="Diagrama ilustrativo del flujo de recepción">
-              <div class="visual-top"><span>Flujo de recepción</span><span class="visual-label">Ilustración</span></div>
-              <div class="flow">
-                <div class="flow-node"><div><span class="flow-icon">01</span><b>Recepción</b></div><small>Documento y productos</small></div>
-                <div class="flow-arrow" aria-hidden="true">→</div>
-                <div class="flow-node"><div><span class="flow-icon">02</span><b>Verificación</b></div><small>Datos y cantidades</small></div>
-                <div class="flow-arrow" aria-hidden="true">→</div>
-                <div class="flow-node"><div><span class="flow-icon">03</span><b>Historial</b></div><small>Revisión trazable</small></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="case-study reverse">
-            <div class="case-copy">
-              <span class="case-label">02 / Incidencias e informes</span>
-              <h3>De la evidencia al seguimiento diario.</h3>
-              <p>Herramientas para registrar incidencias de sucursales, adjuntar evidencia y preparar información para revisión y reportes.</p>
-              <ul class="case-points">
-                <li>Captura organizada por sucursal, tipo y responsable.</li>
-                <li>Seguimiento de estados y consulta de registros anteriores.</li>
-                <li>Consolidación programada de información operativa.</li>
-              </ul>
-            </div>
-            <div class="case-visual" aria-label="Panel ilustrativo de seguimiento de incidencias">
-              <div class="visual-top"><span>Seguimiento de incidencias</span><span class="visual-label">Ilustración</span></div>
-              <div class="timeline">
-                <div class="timeline-row">
-                  <span class="timeline-mark">1</span>
-                  <span class="timeline-copy"><b>Registro creado</b><small>Sucursal · categoría · responsable</small></span>
-                  <span class="timeline-state">Guardado</span>
-                </div>
-                <div class="timeline-row">
-                  <span class="timeline-mark">2</span>
-                  <span class="timeline-copy"><b>Evidencia asociada</b><small>Fotografías y observaciones</small></span>
-                  <span class="timeline-state">Adjunta</span>
-                </div>
-                <div class="timeline-row">
-                  <span class="timeline-mark">3</span>
-                  <span class="timeline-copy"><b>Informe consolidado</b><small>Datos reunidos para consulta</small></span>
-                  <span class="timeline-state">Listo</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="case-study reverse">
-            <div class="case-copy">
-              <span class="case-label">03 / Gestión administrativa</span>
-              <h3>Información de gestión, sin perder el hilo.</h3>
-              <p>Módulos especializados para compras, facturas, finca y flotas, con vistas adaptadas a los datos que cada equipo necesita.</p>
-              <ul class="case-points">
-                <li>Catálogos, presupuestos y requisiciones en compras.</li>
-                <li>Estados de revisión para facturas y documentos.</li>
-                <li>Indicadores y reportes para operaciones específicas.</li>
-              </ul>
-            </div>
-            <div class="case-visual" aria-label="Vista conceptual de áreas administrativas">
-              <div class="visual-top"><span>Áreas de gestión</span><span class="visual-label">Ilustración</span></div>
-              <div class="ops-preview">
-                <div class="ops-tile"><span>Administración</span><b>Compras</b><small>Presupuesto y proveedores</small></div>
-                <div class="ops-tile"><span>Documentos</span><b>Facturas</b><small>Pendientes y revisadas</small></div>
-                <div class="ops-tile"><span>Producción</span><b>Finca</b><small>Inventario y actividades</small></div>
-                <div class="ops-tile"><span>Transporte</span><b>Flotas</b><small>Vehículos y mantenimiento</small></div>
-              </div>
-            </div>
-          </article>
-        </div>
+        <p class="showcase-note">Recordatorios con consentimiento. Los pagos se aplican tras aprobación.</p>
       </div>
     </section>
 
@@ -1772,165 +1662,105 @@
       <div class="container">
         <div class="catalog-top">
           <div>
-            <div class="eyebrow">Ecosistema de soluciones</div>
-            <h2>Otras soluciones y módulos complementarios.</h2>
+            <div class="eyebrow">Más herramientas</div>
+            <h2>Soluciones para otros procesos.</h2>
           </div>
-          <p>El bot de WhatsApp es el producto principal. Aquí puedes explorar otras herramientas desarrolladas para distintos equipos.</p>
+          <p>Sistemas internos, automatización e integraciones para operaciones y administración.</p>
         </div>
-        <div class="filter-bar" role="group" aria-label="Filtrar módulos por área">
+        <details class="catalog-details">
+          <summary>Explorar las 16 herramientas</summary>
+          <div class="filter-bar" role="group" aria-label="Filtrar herramientas por área">
           <button class="filter-button" type="button" data-filter="all" aria-pressed="true">Todos</button>
           <button class="filter-button" type="button" data-filter="operaciones" aria-pressed="false">Operaciones</button>
           <button class="filter-button" type="button" data-filter="administracion" aria-pressed="false">Administración</button>
           <button class="filter-button" type="button" data-filter="automatizacion" aria-pressed="false">Automatización</button>
           <button class="filter-button" type="button" data-filter="tecnologia" aria-pressed="false">Tecnología</button>
         </div>
-        <p class="module-results" id="module-results" aria-live="polite">Mostrando 16 soluciones complementarias</p>
+          <p class="module-results" id="module-results" aria-live="polite">Mostrando 16 herramientas</p>
 
-        <div class="module-grid" id="module-grid">
+          <div class="module-grid" id="module-grid">
           <article class="module-card" data-category="administracion">
             <div class="module-card-head"><span class="module-index">01</span><span class="module-category">Administración</span></div>
             <h3>Panel de operaciones</h3>
-            <p>Administra usuarios, roles y permisos y organiza el acceso a los módulos de trabajo.</p>
-            <div class="module-tags"><span>Acceso por roles</span><span>Gestión central</span></div>
+            <p>Usuarios, roles y acceso a los módulos.</p>
           </article>
           <article class="module-card" data-category="operaciones">
             <div class="module-card-head"><span class="module-index">02</span><span class="module-category">Recepción</span></div>
             <h3>Recepción Central</h3>
-            <p>Registra entregas, proveedores, facturas, productos y cantidades para su consulta posterior.</p>
-            <div class="module-tags"><span>Documentos</span><span>Historial</span></div>
+            <p>Entregas, facturas, productos y cantidades.</p>
           </article>
           <article class="module-card" data-category="operaciones">
             <div class="module-card-head"><span class="module-index">03</span><span class="module-category">Incidencias</span></div>
             <h3>Supervisión CMI</h3>
-            <p>Organiza incidencias por sucursal y categoría, adjunta evidencia y gestiona revisiones.</p>
-            <div class="module-tags"><span>Evidencias</span><span>Seguimiento</span></div>
+            <p>Incidencias por sucursal, evidencia y seguimiento.</p>
           </article>
           <article class="module-card" data-category="operaciones">
             <div class="module-card-head"><span class="module-index">04</span><span class="module-category">Auditoría</span></div>
             <h3>Monitoreo de sucursales</h3>
-            <p>Registra eventos operativos con fotografías, consulta historiales y prepara reportes.</p>
-            <div class="module-tags"><span>Registros</span><span>Reportes</span></div>
+            <p>Eventos, historiales y reportes operativos.</p>
           </article>
           <article class="module-card" data-category="operaciones">
             <div class="module-card-head"><span class="module-index">05</span><span class="module-category">Fiscalización</span></div>
             <h3>Revisión documental y comparador</h3>
-            <p>Usa plantillas OCR por proveedor y compara artículos y cantidades entre sistemas.</p>
-            <div class="module-tags"><span>OCR</span><span>Recepciones</span></div>
+            <p>Lectura OCR y comparación de artículos.</p>
           </article>
           <article class="module-card" data-category="operaciones">
             <div class="module-card-head"><span class="module-index">06</span><span class="module-category">Tiendas</span></div>
             <h3>Control de pérdidas y calidad</h3>
-            <p>Centraliza registros de pérdidas e incidencias de calidad para su seguimiento y análisis.</p>
-            <div class="module-tags"><span>Analítica</span><span>Control operativo</span></div>
+            <p>Seguimiento de pérdidas e incidencias de calidad.</p>
           </article>
           <article class="module-card" data-category="administracion">
             <div class="module-card-head"><span class="module-index">07</span><span class="module-category">Administración</span></div>
             <h3>Compras y requisiciones</h3>
-            <p>Gestiona solicitudes, proveedores, catálogos y presupuestos mensuales.</p>
-            <div class="module-tags"><span>Presupuestos</span><span>Proveedores</span></div>
+            <p>Solicitudes, proveedores y presupuestos.</p>
           </article>
           <article class="module-card" data-category="administracion">
             <div class="module-card-head"><span class="module-index">08</span><span class="module-category">Documentos</span></div>
             <h3>Control de facturas</h3>
-            <p>Importa facturas desde hojas de cálculo y organiza su revisión y la información de proveedores.</p>
-            <div class="module-tags"><span>Excel</span><span>Revisión</span></div>
+            <p>Importación y revisión de facturas.</p>
           </article>
           <article class="module-card" data-category="operaciones">
             <div class="module-card-head"><span class="module-index">09</span><span class="module-category">Agro</span></div>
             <h3>Gestión de finca</h3>
-            <p>Presenta indicadores de ganado y producción, consumo de alimento y actividades de la finca.</p>
-            <div class="module-tags"><span>Producción</span><span>Panel</span></div>
+            <p>Indicadores de ganado, producción y actividades.</p>
           </article>
           <article class="module-card" data-category="operaciones">
             <div class="module-card-head"><span class="module-index">10</span><span class="module-category">Transporte</span></div>
             <h3>Flotas y telemetría</h3>
-            <p>Organiza datos de vehículos y conductores, y ayuda a vigilar cauchos y mantenimiento.</p>
-            <div class="module-tags"><span>Vehículos</span><span>Reportes</span></div>
+            <p>Vehículos, conductores y mantenimiento.</p>
           </article>
           <article class="module-card" data-category="operaciones">
             <div class="module-card-head"><span class="module-index">11</span><span class="module-category">Operaciones</span></div>
             <h3>Control de incidencias PCP</h3>
-            <p>Registra incidencias diarias con categoría, responsable y observaciones; consulta historial y reportes.</p>
-            <div class="module-tags"><span>Historial</span><span>Impresión</span></div>
+            <p>Registro diario, responsables e historial.</p>
           </article>
           <article class="module-card" data-category="automatizacion">
             <div class="module-card-head"><span class="module-index">12</span><span class="module-category">Automatización</span></div>
             <h3>Informes consolidados</h3>
-            <p>Valida y reúne informes diarios de Monitoreo, CMI y Tiendas para consulta y envío programado.</p>
-            <div class="module-tags"><span>Programación</span><span>Correo</span></div>
+            <p>Informes reunidos y envíos programados.</p>
           </article>
           <article class="module-card" data-category="tecnologia">
             <div class="module-card-head"><span class="module-index">13</span><span class="module-category">Soporte técnico</span></div>
             <h3>Diagnóstico de servicios Docker</h3>
-            <p>Ayuda a revisar contenedores, servicios y errores, con análisis y recomendaciones técnicas.</p>
-            <div class="module-tags"><span>Linux</span><span>IA local</span></div>
+            <p>Revisión y análisis de servicios Docker.</p>
           </article>
           <article class="module-card" data-category="tecnologia">
             <div class="module-card-head"><span class="module-index">14</span><span class="module-category">Herramientas técnicas</span></div>
             <h3>Instalador web para técnicos</h3>
-            <p>Administra DVR, grupos, paquetes y recursos para técnicos de iVMS-4200 desde el navegador.</p>
-            <div class="module-tags"><span>DVR</span><span>Acceso web</span></div>
+            <p>Gestión web de recursos para técnicos.</p>
           </article>
           <article class="module-card" data-category="tecnologia">
             <div class="module-card-head"><span class="module-index">15</span><span class="module-category">Videovigilancia</span></div>
             <h3>HikLens para cámaras</h3>
-            <p>Permite visualizar varios DVR, agrupar cámaras, consultar capturas y grabaciones y analizar equipos.</p>
-            <div class="module-tags"><span>RTSP / FFmpeg</span><span>DVR</span></div>
+            <p>Visualización, capturas y análisis de cámaras.</p>
           </article>
           <article class="module-card" data-category="automatizacion">
             <div class="module-card-head"><span class="module-index">16</span><span class="module-category">Extensiones</span></div>
             <h3>Herramientas de navegador</h3>
-            <p>Compara recepciones entre sistemas y envía capturas como evidencia a borradores de incidencias.</p>
-            <div class="module-tags"><span>Chrome</span><span>Automatización</span></div>
+            <p>Comparación de recepciones y captura de evidencia.</p>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="process" id="metodo">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <div class="eyebrow">Forma de trabajo</div>
-            <h2>Un proceso claro. Una solución que encaja.</h2>
           </div>
-          <p>Primero entiendo la operación; después diseño y construyo lo necesario para mejorarla.</p>
-        </div>
-        <div class="process-grid">
-          <article class="process-card">
-            <span>FASE 01</span>
-            <h3>Entender el proceso</h3>
-            <p>Reviso el flujo actual, las personas involucradas y dónde se pierde tiempo o información.</p>
-          </article>
-          <article class="process-card">
-            <span>FASE 02</span>
-            <h3>Diseñar y construir</h3>
-            <p>Defino una solución simple, conecto los datos y desarrollo las funciones prioritarias.</p>
-          </article>
-          <article class="process-card">
-            <span>FASE 03</span>
-            <h3>Implementar y evolucionar</h3>
-            <p>Despliego la herramienta, valido el uso real y preparo el camino para mejoras posteriores.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="stack-section" aria-label="Tecnologías">
-      <div class="container stack-layout">
-        <div>
-          <h2>Una base técnica práctica y mantenible.</h2>
-          <p>Herramientas elegidas según el problema y el entorno de despliegue.</p>
-        </div>
-        <div class="stack-list">
-          <span>Python</span>
-          <span>Flask</span>
-          <span>MySQL / SQL</span>
-          <span>Docker</span>
-          <span>Linux / SSH</span>
-          <span>APIs REST</span>
-          <span>HTML · CSS · JS</span>
-        </div>
+        </details>
       </div>
     </section>
 
@@ -1940,7 +1770,7 @@
           <div>
             <div class="eyebrow">Siguiente paso</div>
             <h2>¿Quieres ver el bot en acción?</h2>
-            <p>Escríbeme por WhatsApp y coordinamos una demostración. Si necesitas algo distinto, también puedo adaptar el flujo a tu operación.</p>
+            <p>Escríbeme y coordinamos una demostración.</p>
           </div>
           <div class="contact-actions">
             <a class="button" href="https://wa.me/584124653147?text=Hola%2C%20quiero%20ver%20una%20demostraci%C3%B3n%20del%20bot%20de%20WhatsApp." target="_blank" rel="noopener noreferrer">Solicitar demo por WhatsApp <span aria-hidden="true">↗</span></a>
