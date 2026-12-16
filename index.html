@@ -1056,8 +1056,8 @@
     }
 
     .demo-chat .chat-body {
-      min-height: 345px;
-      max-height: min(48vh, 470px);
+      min-height: 170px;
+      max-height: min(36vh, 390px);
       padding: 18px;
       background:
         radial-gradient(ellipse at 90% 15%, rgba(53, 208, 189, 0.08), transparent 42%),
@@ -2049,8 +2049,8 @@
       }
 
       .demo-chat .chat-body {
-        min-height: 270px;
-        max-height: 40vh;
+        min-height: 200px;
+        max-height: 34vh;
         padding: 14px;
       }
 
@@ -2395,14 +2395,14 @@
                   <div class="chat-bubble">¿En qué podemos ayudarte hoy? Selecciona una opción:</div>
                 </div>
                 <div class="chat-controls">
+                  <form class="chat-input" id="chat-form">
+                    <label class="sr-only" for="chat-input-field">Escribe un mensaje para simular la conversación</label>
+                    <input id="chat-input-field" name="chat-input" type="text" autocomplete="off" maxlength="2000" placeholder="Escribe hola, saldo, pago o GPS..." />
+                    <button type="submit">Enviar</button>
+                  </form>
                   <div class="chat-quick-actions" id="chat-actions" role="group" aria-label="Opciones de la simulación">
                     <button type="button" data-chat-action="open-menu">Ver opciones</button>
                   </div>
-                  <form class="chat-input" id="chat-form" hidden>
-                    <label class="sr-only" for="chat-input-field">Escribe tu respuesta para la simulación</label>
-                    <input id="chat-input-field" name="chat-input" type="text" autocomplete="off" maxlength="2000" placeholder="Escribe una respuesta..." />
-                    <button type="submit">Enviar</button>
-                  </form>
                   <button class="chat-reset" id="chat-reset" type="button" hidden>Reiniciar conversación</button>
                 </div>
                 <div class="chat-footer">Simulación local · sin conexión a WhatsApp · datos ficticios</div>
@@ -2410,7 +2410,7 @@
             </div>
             <aside class="demo-guide">
               <h3>Prueba el recorrido</h3>
-              <p>Usa las opciones de la conversación para explorar los flujos principales.</p>
+              <p>Escribe «hola», «saldo», «pago» u «Opciones GPS» y pulsa Enviar. Los botones también sirven como atajos.</p>
               <ol>
                 <li><span>01</span><div>Consulta de saldo y vencimientos por vehículo.</div></li>
                 <li><span>02</span><div>Reporte de pago parcial con método y referencia.</div></li>
@@ -2534,6 +2534,10 @@
       return `${amount.toFixed(2).replace(".", ",")} USD`;
     }
 
+    function normalizeDemoText(value) {
+      return value.toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    }
+
     function addChatMessage(text, sender) {
       const message = document.createElement("div");
       message.className = sender === "user" ? "chat-bubble outgoing" : "chat-bubble";
@@ -2556,11 +2560,11 @@
     }
 
     function setChatInput(visible, placeholder, maxLength) {
-      chatForm.hidden = !visible;
+      chatForm.hidden = false;
+      chatInput.placeholder = placeholder || "Escribe un mensaje...";
+      chatInput.maxLength = maxLength || 2000;
       if (visible) {
         chatInput.value = "";
-        chatInput.placeholder = placeholder;
-        chatInput.maxLength = maxLength;
         chatInput.focus();
       }
     }
@@ -2771,7 +2775,7 @@
       }
 
       if (action === "account") {
-        addChatMessage(label, "user");
+        if (!fromInput) addChatMessage(label, "user");
         addChatMessage(
           "📋 Estado de cuenta · Cliente Demo\n\n" +
           demoServices.map((service) =>
@@ -2785,13 +2789,13 @@
       }
 
       if (action === "payment") {
-        addChatMessage(label, "user");
+        if (!fromInput) addChatMessage(label, "user");
         startPaymentReport();
         return;
       }
 
       if (action === "gps") {
-        addChatMessage(label, "user");
+        if (!fromInput) addChatMessage(label, "user");
         showGpsVehicleSelector();
         return;
       }
@@ -2800,13 +2804,13 @@
         const serviceIndex = Number(value);
         if (!Number.isInteger(serviceIndex) || !demoServices[serviceIndex]) return;
         selectedPaymentService = demoServices[serviceIndex];
-        addChatMessage(label, "user");
+        if (!fromInput) addChatMessage(label, "user");
         startAmountStep();
         return;
       }
 
       if (action === "support") {
-        addChatMessage(label, "user");
+        if (!fromInput) addChatMessage(label, "user");
         chatStep = "support";
         setChatInput(true, "Describe brevemente el problema...", 2000);
         addChatMessage(
@@ -2821,7 +2825,7 @@
         const vehicleIndex = Number(value);
         if (!Number.isInteger(vehicleIndex) || !demoServices[vehicleIndex]) return;
         selectedGpsVehicle = demoServices[vehicleIndex];
-        addChatMessage(label, "user");
+        if (!fromInput) addChatMessage(label, "user");
         showGpsMenu();
         return;
       }
@@ -2829,14 +2833,14 @@
       if (action === "gps-option") {
         const option = gpsOptions.find((item) => item.action === value);
         if (!option) return;
-        addChatMessage(option.label, "user");
+        if (!fromInput) addChatMessage(option.label, "user");
         showGpsResult(value);
         return;
       }
 
       if (action === "gps-alert-toggle") {
         gpsAlertsEnabled = value === "on";
-        addChatMessage(value === "on" ? "Activar alertas" : "Desactivar alertas", "user");
+        if (!fromInput) addChatMessage(value === "on" ? "Activar alertas" : "Desactivar alertas", "user");
         addChatMessage(
           `Las alertas quedaron ${gpsAlertsEnabled ? "activadas" : "desactivadas"} solo para esta demostración local.`,
           "bot"
@@ -2851,13 +2855,13 @@
       }
 
       if (action === "gps-change") {
-        addChatMessage("Cambiar vehículo", "user");
+        if (!fromInput) addChatMessage("Cambiar vehículo", "user");
         showGpsVehicleSelector();
         return;
       }
 
       if (action === "method") {
-        addChatMessage(`${value}. ${label}`, "user");
+        if (!fromInput) addChatMessage(`${value}. ${label}`, "user");
         paymentMethod = label;
         chatStep = "reference";
         setChatInput(true, "Número de referencia u OMITIR", 120);
@@ -2876,7 +2880,7 @@
       }
 
       if (action === "proof" || action === "proof-skip") {
-        addChatMessage(action === "proof" ? "Comprobante de ejemplo adjunto" : "OMITIR", "user");
+        if (!fromInput) addChatMessage(action === "proof" ? "Comprobante de ejemplo adjunto" : "OMITIR", "user");
         finishPaymentReport();
       }
     }
@@ -2907,7 +2911,7 @@
       addChatMessage(value, "user");
       chatInput.value = "";
 
-      const normalizedValue = value.toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      const normalizedValue = normalizeDemoText(value);
       if (normalizedValue === "menu") {
         handleChatAction("menu");
         return;
@@ -2917,7 +2921,103 @@
         return;
       }
 
-      if (chatStep === "amount") {
+      if (chatStep === "menu") {
+        const routes = [
+          { terms: ["cuenta", "saldo", "estado de cuenta", "cobro"], action: "account", label: "Estado de cuenta" },
+          { terms: ["pago", "reportar", "abono"], action: "payment", label: "Reportar pago" },
+          { terms: ["soporte", "ayuda tecnica", "problema"], action: "support", label: "Soporte técnico" },
+          { terms: ["gps", "ubicacion", "vehiculo", "opciones"], action: "gps", label: "Opciones GPS" },
+        ];
+        const route = routes.find((item) => item.terms.some((term) => normalizedValue.includes(term)));
+        if (route) {
+          handleChatAction(route.action, "", route.label, true);
+        } else if (["hola", "buenas", "buenos dias", "buenas tardes"].some((greeting) => normalizedValue.includes(greeting))) {
+          addChatMessage("¡Hola! Puedes consultar tu saldo, reportar un pago, pedir soporte o revisar las opciones GPS.", "bot");
+          setChatActions(mainMenuActions());
+        } else {
+          addChatMessage("No reconocí esa opción. Escribe «saldo», «pago», «soporte» u «Opciones GPS», o elige un botón.", "bot");
+          setChatActions(mainMenuActions());
+        }
+      } else if (chatStep === "payment-service") {
+        const serviceIndex = /^[12]$/.test(normalizedValue)
+          ? Number(normalizedValue) - 1
+          : demoServices.findIndex((service) =>
+            normalizedValue.includes(normalizeDemoText(service.plate))
+            || normalizedValue.includes(normalizeDemoText(service.name))
+          );
+        if (serviceIndex < 0 || !demoServices[serviceIndex]) {
+          addChatMessage("No reconocí el servicio. Escribe 1, 2 o la placa del vehículo.", "bot");
+          return;
+        }
+        handleChatAction("payment-service", String(serviceIndex), demoServices[serviceIndex].plate, true);
+      } else if (chatStep === "gps-vehicle") {
+        const vehicleIndex = /^[12]$/.test(normalizedValue)
+          ? Number(normalizedValue) - 1
+          : demoServices.findIndex((service) => normalizedValue.includes(normalizeDemoText(service.plate)));
+        if (vehicleIndex < 0 || !demoServices[vehicleIndex]) {
+          addChatMessage("No reconocí ese vehículo. Escribe 1, 2 o una de las placas de muestra.", "bot");
+          return;
+        }
+        handleChatAction("gps-vehicle", String(vehicleIndex), demoServices[vehicleIndex].plate, true);
+      } else if (chatStep === "gps-menu") {
+        if (normalizedValue.includes("cambiar") || normalizedValue.includes("otro vehiculo")) {
+          handleChatAction("gps-change", "", "", true);
+          return;
+        }
+        if (normalizedValue.includes("desactivar alertas")) {
+          handleChatAction("gps-alert-toggle", "off", "", true);
+          return;
+        }
+        if (normalizedValue.includes("activar alertas")) {
+          handleChatAction("gps-alert-toggle", "on", "", true);
+          return;
+        }
+        const aliases = [
+          ["ubicacion", "mapa"],
+          ["estado", "conexion"],
+          ["recorrido hoy", "ruta hoy"],
+          ["recorrido ayer", "ruta ayer"],
+          ["geocerca"],
+          ["alerta"],
+          ["comando"],
+          ["seguimiento", "en vivo"],
+          ["compartir", "enlace"],
+          ["escudo", "parqueo"],
+          ["mantenimiento", "servicio"],
+        ];
+        const numericOption = /^\d{1,2}$/.test(normalizedValue) ? Number(normalizedValue) - 1 : -1;
+        let optionIndex = numericOption;
+        if (optionIndex < 0 && normalizedValue.includes("recorrido")) {
+          optionIndex = normalizedValue.includes("ayer") ? 3 : 2;
+        } else if (optionIndex < 0 && normalizedValue.includes("ruta")) {
+          optionIndex = normalizedValue.includes("ayer") ? 3 : 2;
+        } else if (optionIndex < 0) {
+          optionIndex = aliases.findIndex((terms) => terms.some((term) => normalizedValue.includes(term)));
+        }
+        if (optionIndex < 0 || !gpsOptions[optionIndex]) {
+          addChatMessage("No reconocí esa opción GPS. Escribe un número del 1 al 11 o el nombre de la consulta.", "bot");
+          return;
+        }
+        handleChatAction("gps-option", gpsOptions[optionIndex].action, gpsOptions[optionIndex].label, true);
+      } else if (chatStep === "method") {
+        const methods = ["Transferencia", "Pago móvil", "Efectivo", "Otro"];
+        const methodIndex = /^[1-4]$/.test(normalizedValue)
+          ? Number(normalizedValue) - 1
+          : methods.findIndex((method) => normalizedValue.includes(normalizeDemoText(method)));
+        if (methodIndex < 0 || !methods[methodIndex]) {
+          addChatMessage("No reconocí el método. Escribe transferencia, pago móvil, efectivo u otro.", "bot");
+          return;
+        }
+        handleChatAction("method", String(methodIndex + 1), methods[methodIndex], true);
+      } else if (chatStep === "proof") {
+        if (["omitir", "no", "sin comprobante"].includes(normalizedValue)) {
+          handleChatAction("proof-skip", "", "", true);
+        } else if (["comprobante", "adjuntar", "enviar comprobante"].some((term) => normalizedValue.includes(term))) {
+          handleChatAction("proof", "", "", true);
+        } else {
+          addChatMessage("Para esta demo escribe «comprobante» para simular el adjunto o «omitir» para continuar sin él.", "bot");
+        }
+      } else if (chatStep === "amount") {
         const amount = Number(value.replace(",", "."));
         if (!Number.isFinite(amount) || amount <= 0) {
           addChatMessage("No pude reconocer ese monto. Envía una cantidad mayor que cero, por ejemplo 25.50.", "bot");
@@ -2971,6 +3071,8 @@
         );
         setChatActions([{ label: "Menú principal", action: "menu" }]);
         chatReset.hidden = false;
+      } else if (chatStep === "complete") {
+        addChatMessage("La simulación de este flujo terminó. Escribe «menu» para iniciar otra conversación.", "bot");
       }
     });
 
