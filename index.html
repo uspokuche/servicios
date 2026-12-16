@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ángel Henríquez | Desarrollo Backend, Automatización y Sistemas Web</title>
-  <meta name="description" content="Desarrollo de sistemas web a medida, APIs en Python/Flask, bases de datos MySQL, automatización de procesos y despliegue con Docker." />
+  <meta name="description" content="Servicios de desarrollo web, automatización y sistemas a medida. Conoce módulos de gestión operativa, auditoría, compras, facturación, flotas e informes." />
+  <meta name="theme-color" content="#0b1120" />
   <style>
     :root {
       --bg: #0b1120;
@@ -211,6 +212,26 @@
       font-size: 0.95rem;
     }
 
+    .module-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 245px;
+    }
+
+    .module-category {
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.65rem;
+      text-transform: uppercase;
+    }
+
+    .module-card .tag-list {
+      margin-top: auto;
+      padding-top: 1rem;
+    }
+
     .tag-list {
       display: flex;
       flex-wrap: wrap;
@@ -272,10 +293,20 @@
 
     @media (max-width: 640px) {
       .nav-links {
-        display: none;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.55rem 1rem;
+        font-size: 0.82rem;
       }
       .hero {
         padding: 3.5rem 0 2.5rem;
+      }
+      .nav {
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+      .module-card {
+        min-height: 0;
       }
     }
   </style>
@@ -301,7 +332,7 @@
         Disponible para proyectos freelance y automatización
       </div>
       <h1>
-        Desarrollo <span>Backend, Automatización</span> y Paneles Web que eliminan tareas manuales.
+        Desarrollo <span>Backend, automatización</span> y sistemas web que simplifican el trabajo diario.
       </h1>
       <p>
         Soy <strong>Ángel Henríquez</strong>, desarrollador full-stack y backend especializado en
@@ -375,49 +406,202 @@
       </div>
     </section>
 
-    <!-- Soluciones / Casos -->
+    <!-- Módulos -->
     <section id="proyectos">
-      <h2 class="section-title">Casos y Soluciones Implementadas</h2>
+      <h2 class="section-title">Módulos y soluciones desarrolladas</h2>
       <p class="section-sub">
-        Ejemplos reales del tipo de arquitectura y herramientas que construyo para operaciones y negocios.
+        Un resumen de las herramientas creadas para centralizar operaciones, dar seguimiento a procesos y reducir tareas manuales.
       </p>
       <div class="grid">
-        <article class="card">
-          <h3>Sistema Integral de Gestión Operativa</h3>
+        <article class="card module-card">
+          <p class="module-category">Administración</p>
+          <h3>Panel de operaciones</h3>
           <p>
-            Plataforma web multi-servicio para monitoreo operativo, auditoría de sucursales, generación automática
-            de reportes PDF/Excel y control centralizado en base de datos relacional.
+            Punto central para administrar usuarios, roles y permisos, y dar acceso organizado a los módulos de trabajo.
           </p>
           <div class="tag-list">
-            <span class="tag">Flask</span>
-            <span class="tag">MySQL</span>
-            <span class="tag">Docker Compose</span>
+            <span class="tag">Acceso por roles</span>
+            <span class="tag">Gestión centralizada</span>
           </div>
         </article>
 
-        <article class="card">
-          <h3>Automatización de Recordatorios y Cobranzas</h3>
+        <article class="card module-card">
+          <p class="module-category">Recepción</p>
+          <h3>Recepción Central</h3>
           <p>
-            Servicio programado con base de datos y colas de ejecución para enviar recordatorios de pago
-            personalizados y registrar estados de seguimiento sin intervención manual.
+            Registra entregas, proveedores, facturas, productos y cantidades, con historial para consultar y dar seguimiento a cada recepción.
           </p>
           <div class="tag-list">
-            <span class="tag">Python</span>
-            <span class="tag">APIs / Mensajería</span>
-            <span class="tag">Scheduler</span>
+            <span class="tag">Trazabilidad</span>
+            <span class="tag">Control de documentos</span>
           </div>
         </article>
 
-        <article class="card">
-          <h3>Aprovisionamiento Masivo y Herramientas Técnicas</h3>
+        <article class="card module-card">
+          <p class="module-category">Incidencias</p>
+          <h3>Supervisión CMI</h3>
           <p>
-            Utilidades de escritorio y scripts en Python para automatizar configuraciones de red/equipos,
-            reparar documentos ofimáticos y reducir tiempos de configuración repetitiva.
+            Organiza incidencias por sucursal y categoría, adjunta evidencias, gestiona revisiones y prepara información para informes diarios.
           </p>
           <div class="tag-list">
-            <span class="tag">Python</span>
-            <span class="tag">PyInstaller</span>
-            <span class="tag">Automatización</span>
+            <span class="tag">Evidencias</span>
+            <span class="tag">Seguimiento</span>
+          </div>
+        </article>
+
+        <article class="card module-card">
+          <p class="module-category">Auditoría</p>
+          <h3>Monitoreo de sucursales</h3>
+          <p>
+            Registra eventos y auditorías operativas con fotografías, consulta historiales y consolida información para los equipos de monitoreo.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Registros</span>
+            <span class="tag">Reportes</span>
+          </div>
+        </article>
+
+        <article class="card module-card">
+          <p class="module-category">Fiscalización</p>
+          <h3>Revisión documental y comparador</h3>
+          <p>
+            Apoya la revisión de recepciones con plantillas OCR por proveedor y herramientas de navegador que comparan artículos y cantidades entre sistemas.
+          </p>
+          <div class="tag-list">
+            <span class="tag">OCR</span>
+            <span class="tag">Control de diferencias</span>
+          </div>
+        </article>
+
+        <article class="card module-card">
+          <p class="module-category">Tiendas</p>
+          <h3>Control de pérdidas y calidad</h3>
+          <p>
+            Centraliza registros de pérdidas e incidencias de calidad y ofrece vistas de seguimiento y analíticas para apoyar el control operativo.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Analítica</span>
+            <span class="tag">Seguimiento operativo</span>
+          </div>
+        </article>
+
+        <article class="card module-card">
+          <p class="module-category">Administración</p>
+          <h3>Compras y requisiciones</h3>
+          <p>
+            Gestiona solicitudes de compra, proveedores y catálogos de productos o servicios, con presupuestos mensuales y resúmenes por proveedor.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Presupuestos</span>
+            <span class="tag">Proveedores</span>
+          </div>
+        </article>
+
+        <article class="card module-card">
+          <p class="module-category">Documentos</p>
+          <h3>Control de facturas</h3>
+          <p>
+            Importa facturas desde hojas de cálculo, separa pendientes de revisadas y organiza información de proveedores y condiciones de pronto pago.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Excel</span>
+            <span class="tag">Revisión de facturas</span>
+          </div>
+        </article>
+
+        <article class="card module-card">
+          <p class="module-category">Agro</p>
+          <h3>Gestión de finca</h3>
+          <p>
+            Presenta indicadores de ganado y producción, consumo de alimento y actividades para mantener la operación de la finca organizada.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Panel de control</span>
+            <span class="tag">Producción</span>
+          </div>
+        </article>
+
+        <article class="card module-card">
+          <p class="module-category">Transporte</p>
+          <h3>Flotas y telemetría</h3>
+          <p>
+            Reúne datos de vehículos, conductores y flotas, y ayuda a vigilar el estado de cauchos y generar informes para mantenimiento.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Vehículos</span>
+            <span class="tag">Mantenimiento</span>
+          </div>
+        </article>
+
+        <article class="card module-card">
+          <p class="module-category">Operaciones</p>
+          <h3>Control de incidencias PCP</h3>
+          <p>
+            Registra incidencias diarias con categoría, responsable y observaciones; permite consultar el historial y preparar reportes imprimibles.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Historial</span>
+            <span class="tag">Exportación</span>
+          </div>
+        </article>
+
+        <article class="card module-card">
+          <p class="module-category">Automatización</p>
+          <h3>Informes consolidados</h3>
+          <p>
+            Recopila informes diarios de Monitoreo, CMI y Tiendas, los valida y consolida para su consulta o envío programado por correo.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Tareas programadas</span>
+            <span class="tag">Correo</span>
+          </div>
+        </article>
+
+        <article class="card module-card">
+          <p class="module-category">Soporte técnico</p>
+          <h3>Diagnóstico de servicios Docker</h3>
+          <p>
+            Facilita la revisión de contenedores, servicios y errores, con análisis y recomendaciones para orientar la resolución de problemas.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Linux</span>
+            <span class="tag">Asistencia local con IA</span>
+          </div>
+        </article>
+
+        <article class="card module-card">
+          <p class="module-category">Herramientas técnicas</p>
+          <h3>Instalador web para técnicos</h3>
+          <p>
+            Administra DVR, grupos, paquetes y recursos para técnicos de iVMS-4200 desde una aplicación web accesible con navegador.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Gestión de equipos</span>
+            <span class="tag">Acceso remoto</span>
+          </div>
+        </article>
+
+        <article class="card module-card">
+          <p class="module-category">Videovigilancia</p>
+          <h3>HikLens para cámaras</h3>
+          <p>
+            Herramienta para visualizar y gestionar varios DVR, agrupar cámaras, consultar capturas y grabaciones y analizar equipos.
+          </p>
+          <div class="tag-list">
+            <span class="tag">RTSP / FFmpeg</span>
+            <span class="tag">DVR</span>
+          </div>
+        </article>
+
+        <article class="card module-card">
+          <p class="module-category">Extensiones</p>
+          <h3>Herramientas de navegador</h3>
+          <p>
+            Extensiones de Chrome para comparar recepciones entre sistemas y enviar capturas como evidencia a un borrador de incidencia.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Chrome</span>
+            <span class="tag">Automatización de tareas</span>
           </div>
         </article>
       </div>
