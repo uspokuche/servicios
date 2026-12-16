@@ -195,6 +195,7 @@
     .hero-preview {
       position: relative;
       z-index: 1;
+      min-width: 0;
     }
 
     .eyebrow {
@@ -269,6 +270,7 @@
 
     .dashboard {
       max-width: 500px;
+      min-width: 0;
       justify-self: end;
       padding: 10px;
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -313,8 +315,9 @@
 
     .dashboard-app {
       display: grid;
-      grid-template-columns: 102px 1fr;
+      grid-template-columns: 102px minmax(0, 1fr);
       min-height: 290px;
+      min-width: 0;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 12px;
@@ -350,6 +353,7 @@
     }
 
     .dashboard-main {
+      min-width: 0;
       padding: 20px;
     }
 
@@ -387,12 +391,13 @@
 
     .dashboard-summary {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
       margin-bottom: 13px;
     }
 
     .summary-tile {
+      min-width: 0;
       min-height: 67px;
       padding: 10px 9px;
       border: 1px solid #e7ebf0;
@@ -624,6 +629,7 @@
     }
 
     .case-copy > p {
+      min-width: 0;
       color: var(--muted);
       font-size: 0.94rem;
     }
@@ -654,6 +660,7 @@
     }
 
     .case-visual {
+      min-width: 0;
       min-height: 250px;
       padding: 18px;
       overflow: hidden;
@@ -735,6 +742,105 @@
       color: #9ba8b7;
       font-size: 1rem;
       text-align: center;
+    }
+
+    .chat-window {
+      max-width: 390px;
+      margin: 0 auto;
+      overflow: hidden;
+      border: 1px solid #e1e8ef;
+      border-radius: 13px;
+      background: var(--white);
+      box-shadow: 0 12px 25px rgba(17, 35, 61, 0.08);
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      background: #10233f;
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 750;
+    }
+
+    .chat-avatar {
+      display: grid;
+      width: 29px;
+      height: 29px;
+      place-items: center;
+      border-radius: 50%;
+      background: #35d0bd;
+      color: #10233f;
+      font-size: 0.6rem;
+      font-weight: 850;
+    }
+
+    .chat-header small {
+      display: block;
+      color: #bdc9d8;
+      font-size: 0.56rem;
+      font-weight: 500;
+    }
+
+    .chat-state {
+      width: 7px;
+      height: 7px;
+      margin-left: auto;
+      border-radius: 50%;
+      background: #63d6a5;
+    }
+
+    .chat-body {
+      display: grid;
+      gap: 10px;
+      min-height: 182px;
+      padding: 15px;
+      background:
+        radial-gradient(ellipse at 85% 20%, rgba(53, 208, 189, 0.08), transparent 40%),
+        #f4f7f8;
+    }
+
+    .chat-bubble {
+      max-width: 85%;
+      padding: 9px 11px;
+      border: 1px solid #e6eaef;
+      border-radius: 10px 10px 10px 3px;
+      background: var(--white);
+      color: #3e5065;
+      font-size: 0.66rem;
+      line-height: 1.5;
+    }
+
+    .chat-bubble.outgoing {
+      justify-self: end;
+      border-color: #d3eee9;
+      border-radius: 10px 10px 3px 10px;
+      background: #e8f7f4;
+    }
+
+    .chat-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chat-choices span {
+      padding: 5px 8px;
+      border: 1px solid #b9ded8;
+      border-radius: 999px;
+      background: var(--white);
+      color: #087c78;
+      font-size: 0.57rem;
+      font-weight: 700;
+    }
+
+    .chat-footer {
+      padding: 9px 13px;
+      border-top: 1px solid #e9edf1;
+      color: #7a8798;
+      font-size: 0.58rem;
     }
 
     .timeline {
@@ -1332,7 +1438,7 @@
       }
 
       .dashboard-app {
-        grid-template-columns: 70px 1fr;
+        grid-template-columns: 70px minmax(0, 1fr);
       }
 
       .dashboard-side {
@@ -1427,7 +1533,7 @@
         <a href="#soluciones">Soluciones</a>
         <a href="#metodo">Método</a>
       </nav>
-      <a class="nav-cta" href="#contacto">Hablemos <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta" href="https://wa.me/584124653147?text=Hola%2C%20vi%20tu%20portafolio%20y%20quisiera%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
@@ -1456,12 +1562,12 @@
           <div class="dashboard" aria-label="Representación ilustrativa de un panel operativo">
             <div class="dashboard-bar">
               <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span>luxor / panel operativo</span>
+              <span>panel / gestión diaria</span>
               <span aria-hidden="true">•••</span>
             </div>
             <div class="dashboard-app">
               <aside class="dashboard-side" aria-hidden="true">
-                <strong>LUXOR</strong>
+                <strong>GESTIÓN</strong>
                 <div class="side-item active">Resumen</div>
                 <div class="side-item">Recepciones</div>
                 <div class="side-item">Incidencias</div>
@@ -1491,7 +1597,7 @@
       </section>
 
       <div class="signal-strip" aria-label="Áreas de experiencia">
-        <div class="signal"><strong>16</strong><span>módulos y herramientas revisadas</span></div>
+        <div class="signal"><strong>17</strong><span>módulos y herramientas revisadas</span></div>
         <div class="signal"><strong>Operación</strong><span>procesos y control interno</span></div>
         <div class="signal"><strong>Automatización</strong><span>datos, reportes y tareas</span></div>
         <div class="signal"><strong>Implementación</strong><span>web, servidor y contenedores</span></div>
@@ -1602,7 +1708,39 @@
 
           <article class="case-study">
             <div class="case-copy">
-              <span class="case-label">03 / Gestión administrativa</span>
+              <span class="case-label">03 / Atención y pagos</span>
+              <h3>Un canal de atención conectado al estado de cada servicio.</h3>
+              <p>Un bot guía a cada cliente para consultar su cuenta, reportar un pago o solicitar soporte, mientras el equipo conserva el control de la aprobación.</p>
+              <ul class="case-points">
+                <li>Menú de WhatsApp para estado de cuenta, pago y soporte.</li>
+                <li>Recordatorios programados con consentimiento del cliente.</li>
+                <li>Los pagos reportados esperan revisión administrativa antes de actualizar el saldo.</li>
+              </ul>
+            </div>
+            <div class="case-visual" aria-label="Conversación conceptual del bot de atención por WhatsApp">
+              <div class="visual-top"><span>Atención por WhatsApp</span><span class="visual-label">Ilustración</span></div>
+              <div class="chat-window">
+                <div class="chat-header">
+                  <span class="chat-avatar" aria-hidden="true">AH</span>
+                  <span>Asistente de servicios<small>Menú de atención</small></span>
+                  <span class="chat-state" aria-label="Disponible"></span>
+                </div>
+                <div class="chat-body">
+                  <div class="chat-bubble">Hola. ¿Qué necesitas consultar?</div>
+                  <div class="chat-choices" aria-label="Opciones del menú">
+                    <span>Estado de cuenta</span><span>Reportar pago</span><span>Soporte</span>
+                  </div>
+                  <div class="chat-bubble outgoing">Reportar un pago</div>
+                  <div class="chat-bubble">Recibido. Queda pendiente de revisión.</div>
+                </div>
+                <div class="chat-footer">Ejemplo conceptual · mensajes sujetos a autorización</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-study reverse">
+            <div class="case-copy">
+              <span class="case-label">04 / Gestión administrativa</span>
               <h3>Información de gestión, sin perder el hilo.</h3>
               <p>Módulos especializados para compras, facturas, finca y flotas, con vistas adaptadas a los datos que cada equipo necesita.</p>
               <ul class="case-points">
@@ -1641,7 +1779,7 @@
           <button class="filter-button" type="button" data-filter="automatizacion" aria-pressed="false">Automatización</button>
           <button class="filter-button" type="button" data-filter="tecnologia" aria-pressed="false">Tecnología</button>
         </div>
-        <p class="module-results" id="module-results" aria-live="polite">Mostrando 16 módulos y herramientas</p>
+        <p class="module-results" id="module-results" aria-live="polite">Mostrando 17 módulos y herramientas</p>
 
         <div class="module-grid" id="module-grid">
           <article class="module-card" data-category="administracion">
@@ -1735,7 +1873,13 @@
             <div class="module-tags"><span>RTSP / FFmpeg</span><span>DVR</span></div>
           </article>
           <article class="module-card" data-category="automatizacion">
-            <div class="module-card-head"><span class="module-index">16</span><span class="module-category">Extensiones</span></div>
+            <div class="module-card-head"><span class="module-index">16</span><span class="module-category">Atención al cliente</span></div>
+            <h3>Bot de suscripciones y pagos</h3>
+            <p>Responde consultas de cuenta, guía reportes de pago y solicitudes de soporte y programa recordatorios con consentimiento.</p>
+            <div class="module-tags"><span>WhatsApp</span><span>Revisión de pagos</span></div>
+          </article>
+          <article class="module-card" data-category="automatizacion">
+            <div class="module-card-head"><span class="module-index">17</span><span class="module-category">Extensiones</span></div>
             <h3>Herramientas de navegador</h3>
             <p>Compara recepciones entre sistemas y envía capturas como evidencia a borradores de incidencias.</p>
             <div class="module-tags"><span>Chrome</span><span>Automatización</span></div>
@@ -1800,7 +1944,7 @@
             <p>Cuéntame el reto y conversamos sobre una solución concreta, su alcance y cómo ponerla en marcha.</p>
           </div>
           <div class="contact-actions">
-            <a class="button" href="https://beacons.ai/uspokuche" target="_blank" rel="noopener noreferrer">Contactar <span aria-hidden="true">↗</span></a>
+            <a class="button" href="https://wa.me/584124653147?text=Hola%2C%20vi%20tu%20portafolio%20y%20quisiera%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp <span aria-hidden="true">↗</span></a>
             <a class="button button-secondary" href="https://github.com/uspokuche" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
@@ -1814,6 +1958,7 @@
       <div class="footer-links">
         <a href="#inicio">Volver arriba ↑</a>
         <a href="https://github.com/uspokuche" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://wa.me/584124653147?text=Hola%2C%20vi%20tu%20portafolio%20y%20quisiera%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer">WhatsApp</a>
       </div>
     </div>
   </footer>
