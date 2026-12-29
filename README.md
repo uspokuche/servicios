@@ -1,6 +1,6 @@
 # Servicios · Ángel Henríquez
 
-Página de presentación del **bot de WhatsApp para gestión de suscripciones, pagos, soporte y consultas GPS (BOT-GPS)**, junto con un catálogo filtrable de herramientas internas y una demostración interactiva sincronizada con un panel administrativo simulado.
+Página de presentación del **bot de WhatsApp para gestión de suscripciones, pagos, soporte y consultas GPS (BOT-GPS)**, junto con un catálogo filtrable de **20 soluciones enfocadas en los problemas que resuelven** (ventas y WhatsApp, operaciones, administración, automatización y tecnología) y una demostración interactiva sincronizada con un panel administrativo simulado.
 
 - **Sitio en vivo (GitHub Pages):** https://uspokuche.github.io/servicios/
 
