@@ -815,7 +815,7 @@ filterButtons.forEach((button) => {
       if (visible) visibleCount += 1;
     });
 
-    const label = visibleCount === 1 ? "herramienta" : "herramientas";
+    const label = visibleCount === 1 ? "solución" : "soluciones";
     moduleResults.textContent = `Mostrando ${visibleCount} ${label}`;
   });
 });
