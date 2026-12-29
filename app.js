@@ -799,6 +799,14 @@ chatReset.addEventListener("click", () => handleChatAction("menu"));
 const filterButtons = document.querySelectorAll("[data-filter]");
 const moduleCards = document.querySelectorAll(".module-card");
 const moduleResults = document.getElementById("module-results");
+const categoryNames = {
+  all: "todas las áreas",
+  ventas: "Ventas y WhatsApp",
+  operaciones: "Operaciones",
+  administracion: "Administración",
+  automatizacion: "Automatización",
+  tecnologia: "Tecnología",
+};
 
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
@@ -816,6 +824,49 @@ filterButtons.forEach((button) => {
     });
 
     const label = visibleCount === 1 ? "solución" : "soluciones";
-    moduleResults.textContent = `Mostrando ${visibleCount} ${label}`;
+    const areaName = categoryNames[category] || category;
+    moduleResults.textContent = category === "all"
+      ? `Mostrando ${visibleCount} ${label}`
+      : `Mostrando ${visibleCount} ${label} en ${areaName}`;
   });
+});
+
+// Hero interactive preview tabs
+const previewTabs = document.querySelectorAll("[data-preview-tab]");
+const previewPanels = document.querySelectorAll("[data-preview-panel]");
+
+previewTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const target = tab.dataset.previewTab;
+    previewTabs.forEach((item) => {
+      item.setAttribute("aria-selected", String(item === tab));
+    });
+    previewPanels.forEach((panel) => {
+      panel.hidden = panel.dataset.previewPanel !== target;
+    });
+  });
+});
+
+// Dynamic WhatsApp topic picker in Contact section
+const topicChips = document.querySelectorAll("[data-topic]");
+const contactWaCta = document.getElementById("contact-wa-cta");
+const WHATSAPP_NUMBER = "584124653147";
+
+function selectContactTopic(topicKey) {
+  topicChips.forEach((chip) => {
+    const active = chip.dataset.topic === topicKey;
+    chip.setAttribute("aria-pressed", String(active));
+    if (active && contactWaCta) {
+      const msg = chip.dataset.topicMessage || "Hola, quiero conversar sobre una solución para mi negocio.";
+      contactWaCta.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+  });
+}
+
+topicChips.forEach((chip) => {
+  chip.addEventListener("click", () => selectContactTopic(chip.dataset.topic));
+});
+
+document.querySelectorAll("[data-select-topic]").forEach((link) => {
+  link.addEventListener("click", () => selectContactTopic(link.dataset.selectTopic));
 });
